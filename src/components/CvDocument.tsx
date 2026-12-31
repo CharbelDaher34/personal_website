@@ -76,7 +76,7 @@ export function CvDocument({ data }: { data: PortfolioData }) {
                         {project.project_url
                             ? <Link style={[s.link, s.bold]} src={project.project_url}>{project.title}</Link>
                             : <Text style={s.bold}>{project.title}</Text>}
-                        <Text>{project.short_summary}</Text>
+                        <Text>{project.short_summary}{project.live && project.context ? ` ${project.context}.` : ""}</Text>
                         <Text style={s.muted}>{project.tech_stack.join(", ")}</Text>
                     </View>
                 ))}

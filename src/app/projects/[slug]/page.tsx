@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { portfolio } from "@/lib/portfolio";
+import { LiveBadge } from "@/components/LiveBadge";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Github, ArrowLeft } from "lucide-react";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
+import { diagrams } from "@/diagrams";
 import { ImageCarousel } from "@/components/ImageCarousel";
 
 interface ProjectDetailPageProps {
@@ -34,6 +36,8 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
         notFound();
     }
 
+    const Diagram = diagrams[slug];
+
     return (
         <div className="container pt-28 pb-12 md:pb-24 max-w-5xl">
             <Button asChild variant="ghost" className="mb-8">
@@ -45,7 +49,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
             <div className="space-y-8">
                 {/* Header */}
                 <div className="space-y-4">
-                    {project.context && <p className="text-sm font-medium text-primary-foreground/80">{project.context}</p>}
+                    {project.live ? <LiveBadge>{project.context}</LiveBadge> : project.context && <p className="text-sm font-medium text-primary-foreground/80">{project.context}</p>}
                     <h1 className="text-4xl font-bold tracking-tight">{project.title}</h1>
                     <p className="text-xl text-muted-foreground">{project.short_summary}</p>
                     <div className="flex flex-wrap gap-2">
@@ -109,10 +113,10 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                     </section>
                 )}
 
-                {project.architecture && (
+                {(Diagram || project.architecture) && (
                     <section className="space-y-6 pt-8">
                         <h2 className="text-2xl font-bold md:text-3xl">Architecture</h2>
-                        <ArchitectureDiagram architecture={project.architecture} />
+                        {Diagram ? <Diagram /> : project.architecture && <ArchitectureDiagram architecture={project.architecture} />}
                     </section>
                 )}
 

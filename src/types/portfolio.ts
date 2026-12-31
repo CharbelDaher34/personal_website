@@ -14,6 +14,8 @@ export interface Project {
     short_summary: string;
     featured: boolean;
     context?: string;
+    /** A real product in use: shown first, larger, with a green badge. */
+    live?: boolean;
     in_cv?: boolean;
     images?: string[];
     image_alt?: string;

@@ -10,6 +10,7 @@ export function ProjectsList({ projects }: { projects: Project[] }) {
       {projects.map((project, index) => (
         <motion.div
           key={project.slug.current}
+          className={project.live ? "md:col-span-2" : undefined}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}

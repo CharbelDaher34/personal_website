@@ -108,6 +108,133 @@
     ],
     "projects": [
         {
+            "title": "Live Multiplayer Game Platform",
+            "slug": {
+                "current": "live-game-platform"
+            },
+            "short_summary": "A real app, in production, that people play on their phones: daily games, live leaderboards and head-to-head matches.",
+            "featured": true,
+            "tech_stack": [
+                "React Native",
+                "Expo",
+                "TypeScript",
+                "Python",
+                "FastAPI",
+                "WebSockets",
+                "PostgreSQL",
+                "Redis",
+                "DBOS",
+                "Docker",
+                "GitHub Actions"
+            ],
+            "images": [
+                "/images/projects/live-game-platform.webp"
+            ],
+            "image_alt": "Illustration of a phone with a puzzle game next to a live leaderboard",
+            "description": "This one isn't a demo. It's live, and real people play it.\n\nPlayers open it on their phone, play a set of short games, see where they rank and challenge friends to live matches. Behind that is a complete product: the player app, a back office where the team runs everything, and a backend built to stay fair and stay up when everyone plays at once.\n\nThe product's name is left out on purpose. This page is about how it's built.",
+            "steps": [
+                {
+                    "title": "Prepare",
+                    "text": "Each day's games are built ahead of time and locked when they open."
+                },
+                {
+                    "title": "Play",
+                    "text": "The app shows the game, while the server keeps the clock and the answers."
+                },
+                {
+                    "title": "Compete",
+                    "text": "Scores feed the leaderboards, and friends can play live against each other."
+                },
+                {
+                    "title": "Run it",
+                    "text": "The team manages games, players and content from the back office, with no code changes."
+                }
+            ],
+            "highlights": [
+                {
+                    "title": "The server is the referee",
+                    "text": "Answers aren't revealed before a game ends, and a game left open is closed by the server."
+                },
+                {
+                    "title": "Updates without downtime",
+                    "text": "A release backs up the database, migrates it, then swaps the API while people keep playing."
+                },
+                {
+                    "title": "Many games, one engine",
+                    "text": "Dozens of games share the same interface for content, timing and scoring, so adding one doesn't touch the rest."
+                },
+                {
+                    "title": "Tested under load",
+                    "text": "Load tests and full simulated seasons run on separate copies, never on the live system."
+                }
+            ],
+            "context": "Live in production, with real players",
+            "live": true,
+            "in_cv": true
+        },
+        {
+            "title": "Shopping Agent",
+            "slug": {
+                "current": "shopping-agent"
+            },
+            "short_summary": "One AI agent that shops across many stores through a single shared language, the Universal Commerce Protocol (UCP).",
+            "featured": true,
+            "tech_stack": [
+                "Python",
+                "PydanticAI",
+                "UCP",
+                "FastAPI",
+                "DBOS",
+                "PostgreSQL",
+                "Visa Intelligent Commerce",
+                "Passkeys",
+                "React",
+                "TypeScript"
+            ],
+            "images": [
+                "/images/projects/shopping-agent.webp"
+            ],
+            "image_alt": "Illustration of one AI agent connected to several shops through a single protocol",
+            "description": "Today, an AI agent that wants to buy from ten shops needs ten different integrations. UCP changes that: each shop describes what it can do in the same standard way, and any agent that speaks UCP can work with it.\n\nWe built both sides. A shopper chats with one agent, which discovers the shops, searches their live catalogues, compares products and fills one cart, even across different stores. Then it checks out and follows the orders.\n\nIt runs with demo shops and pays through Visa's test environment for AI agents.",
+            "steps": [
+                {
+                    "title": "Discover",
+                    "text": "Each shop publishes a small profile at a known address. The agent's platform reads it and learns what the shop supports."
+                },
+                {
+                    "title": "Agree",
+                    "text": "Both sides settle on the features and protocol version they share before doing anything else."
+                },
+                {
+                    "title": "Shop",
+                    "text": "The agent searches live catalogues, compares options and builds one cart from several shops."
+                },
+                {
+                    "title": "Buy",
+                    "text": "The shopper approves once with a passkey, and the agent completes each shop's checkout."
+                }
+            ],
+            "highlights": [
+                {
+                    "title": "One client for every shop",
+                    "text": "The agent has no special code per store. A new shop that speaks UCP plugs into the same connection."
+                },
+                {
+                    "title": "Tools, not free rein",
+                    "text": "The agent works through a small set of tools for searching, the cart, checkout and orders, and it can't approve a payment itself."
+                },
+                {
+                    "title": "Always live",
+                    "text": "Products and prices come straight from the shops, not from an old copy."
+                },
+                {
+                    "title": "Checked against the standard",
+                    "text": "Tests compare the messages with the schemas UCP publishes, so it follows the protocol, not our own version of it."
+                }
+            ],
+            "in_cv": false
+        },
+        {
             "title": "Business Flow Builder",
             "slug": {
                 "current": "business-flow-builder"
@@ -148,88 +275,6 @@
                     "text": "Every step, answer and decision goes into an append-only record that can be read back later."
                 }
             ],
-            "architecture": {
-                "caption": "A flow is authored at the top, compiled once, then run by the engine as many times as needed.",
-                "layers": [
-                    {
-                        "label": "Where people meet it",
-                        "nodes": [
-                            {
-                                "name": "Visual builder",
-                                "detail": "React canvas for staff"
-                            },
-                            {
-                                "name": "Embedded widget",
-                                "detail": "TypeScript SDK in the client's app"
-                            },
-                            {
-                                "name": "Client backend",
-                                "detail": "Starts runs, gets signed webhooks"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "API",
-                        "nodes": [
-                            {
-                                "name": "FastAPI",
-                                "detail": "Sessions, publishing, access"
-                            },
-                            {
-                                "name": "Compiler",
-                                "detail": "Checks a flow before it goes live"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Engine",
-                        "nodes": [
-                            {
-                                "name": "Planner",
-                                "detail": "Decides what can run next, no I/O"
-                            },
-                            {
-                                "name": "Runtime",
-                                "detail": "Durable: pause and resume"
-                            },
-                            {
-                                "name": "Workers",
-                                "detail": "AI, documents and calls in the background"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Specialist services",
-                        "nodes": [
-                            {
-                                "name": "Vision",
-                                "detail": "Document and live face checks"
-                            },
-                            {
-                                "name": "Face match",
-                                "detail": "Selfie against the ID photo"
-                            },
-                            {
-                                "name": "Document render",
-                                "detail": "Fills templates into PDFs"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Storage",
-                        "nodes": [
-                            {
-                                "name": "PostgreSQL",
-                                "detail": "Flows, runs, job queue, audit"
-                            },
-                            {
-                                "name": "S3 storage",
-                                "detail": "Photos and documents"
-                            }
-                        ]
-                    }
-                ]
-            },
             "highlights": [
                 {
                     "title": "Runs survive anything",
@@ -292,71 +337,6 @@
                     "text": "The change is sent with a key saved beforehand. If the reply is lost, the engine looks up what happened instead of blindly sending again."
                 }
             ],
-            "architecture": {
-                "caption": "The model can only reach the engine through its tools. Approvals and secrets go around it, straight from the customer.",
-                "layers": [
-                    {
-                        "label": "In the bank's app",
-                        "nodes": [
-                            {
-                                "name": "Chat widget",
-                                "detail": "React, themed by the bank"
-                            },
-                            {
-                                "name": "Secure controls",
-                                "detail": "Approvals, codes and card forms"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Conversation",
-                        "nodes": [
-                            {
-                                "name": "Assistant",
-                                "detail": "PydanticAI: talks and picks a journey"
-                            },
-                            {
-                                "name": "Turn handler",
-                                "detail": "One message or button press at a time"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Engine",
-                        "nodes": [
-                            {
-                                "name": "Journey rules",
-                                "detail": "Choose the next step from recorded facts"
-                            },
-                            {
-                                "name": "Bank client",
-                                "detail": "Only calls the bank has declared"
-                            },
-                            {
-                                "name": "Bundle checker",
-                                "detail": "Refuses a broken journey at startup"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Connected systems",
-                        "nodes": [
-                            {
-                                "name": "The bank's API",
-                                "detail": "Stays the source of truth"
-                            },
-                            {
-                                "name": "Identity service",
-                                "detail": "ID reading, live check, face match"
-                            },
-                            {
-                                "name": "PostgreSQL",
-                                "detail": "Conversations and facts"
-                            }
-                        ]
-                    }
-                ]
-            },
             "highlights": [
                 {
                     "title": "The model can't approve",
@@ -420,92 +400,6 @@
                     "text": "The bank uses APIs, ready-made web components, or signed events sent to its own systems."
                 }
             ],
-            "architecture": {
-                "caption": "Everything enters and leaves through one gateway. The journeys module runs the DXP AI engine.",
-                "layers": [
-                    {
-                        "label": "The bank",
-                        "nodes": [
-                            {
-                                "name": "Core systems",
-                                "detail": "Send data in"
-                            },
-                            {
-                                "name": "Bank's own app",
-                                "detail": "Shows the results"
-                            },
-                            {
-                                "name": "Operators",
-                                "detail": "Run it from a console"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "One door",
-                        "nodes": [
-                            {
-                                "name": "Gateway",
-                                "detail": "The only open port: identity, licence, routing"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Platform",
-                        "nodes": [
-                            {
-                                "name": "Data intake",
-                                "detail": "Validate, store raw, reconcile"
-                            },
-                            {
-                                "name": "Scheduler",
-                                "detail": "Durable workflows with DBOS"
-                            },
-                            {
-                                "name": "Console",
-                                "detail": "Health, settings and audit"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "13 AI modules",
-                        "nodes": [
-                            {
-                                "name": "Understand",
-                                "detail": "Merchants, recurring, insights, brief"
-                            },
-                            {
-                                "name": "Look ahead",
-                                "detail": "Forecast, goals, financial health"
-                            },
-                            {
-                                "name": "Protect and advise",
-                                "detail": "Fraud, cards, travel"
-                            },
-                            {
-                                "name": "Talk and act",
-                                "detail": "Assistant and journeys"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Foundation",
-                        "nodes": [
-                            {
-                                "name": "PostgreSQL",
-                                "detail": "Shared data, history, vectors"
-                            },
-                            {
-                                "name": "Kafka + Debezium",
-                                "detail": "Live change stream"
-                            },
-                            {
-                                "name": "MinIO",
-                                "detail": "Raw files and audit archive"
-                            }
-                        ]
-                    }
-                ]
-            },
             "highlights": [
                 {
                     "title": "Switched on by a licence file",
@@ -525,147 +419,6 @@
                 }
             ],
             "context": "Personal project",
-            "in_cv": false
-        },
-        {
-            "title": "Live Multiplayer Game Platform",
-            "slug": {
-                "current": "live-game-platform"
-            },
-            "short_summary": "A production app with real players: short daily games, live leaderboards and head-to-head matches, with everything behind them.",
-            "featured": true,
-            "tech_stack": [
-                "React Native",
-                "Expo",
-                "TypeScript",
-                "Python",
-                "FastAPI",
-                "PostgreSQL",
-                "Redis",
-                "DBOS",
-                "Docker",
-                "GitHub Actions"
-            ],
-            "images": [
-                "/images/projects/live-game-platform.webp"
-            ],
-            "image_alt": "Illustration of a phone with a puzzle game next to a live leaderboard",
-            "description": "This one isn't a demo. It's live, and real people play it.\n\nPlayers open it on their phone, play a set of short games and see where they rank. Behind that is a complete product: the player app, a back office where the team runs everything, and a backend built to stay fair and stay up when everyone plays at once.\n\nThe product's name is left out on purpose. This page is about how it's built.",
-            "steps": [
-                {
-                    "title": "Prepare",
-                    "text": "Each day's games are built ahead of time by background jobs and locked when they open."
-                },
-                {
-                    "title": "Play",
-                    "text": "The app shows the game, while the server keeps the clock and the answers."
-                },
-                {
-                    "title": "Rank",
-                    "text": "Scores feed the leaderboards, which background jobs keep up to date."
-                },
-                {
-                    "title": "Run it",
-                    "text": "The team manages games, players and content from the back office, with no code changes."
-                }
-            ],
-            "architecture": {
-                "caption": "One codebase holds the apps, the backend and the infrastructure that runs them.",
-                "layers": [
-                    {
-                        "label": "Apps",
-                        "nodes": [
-                            {
-                                "name": "Player app",
-                                "detail": "Expo and React Native, on the web"
-                            },
-                            {
-                                "name": "Back office",
-                                "detail": "React and Vite, for the team"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Entry",
-                        "nodes": [
-                            {
-                                "name": "Nginx gateway",
-                                "detail": "Routing and rate limits"
-                            },
-                            {
-                                "name": "Sign-in",
-                                "detail": "Self-hosted auth service"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Backend",
-                        "nodes": [
-                            {
-                                "name": "FastAPI",
-                                "detail": "All rules, six workers"
-                            },
-                            {
-                                "name": "Game engine",
-                                "detail": "One shared interface for every game"
-                            },
-                            {
-                                "name": "Background jobs",
-                                "detail": "Daily games, rankings, notifications"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Data",
-                        "nodes": [
-                            {
-                                "name": "PostgreSQL",
-                                "detail": "Players, plays and scores"
-                            },
-                            {
-                                "name": "Redis",
-                                "detail": "Shared live state"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Operations",
-                        "nodes": [
-                            {
-                                "name": "CI/CD",
-                                "detail": "Tests, then deploy with no gap"
-                            },
-                            {
-                                "name": "Backups",
-                                "detail": "Daily and before each deploy"
-                            },
-                            {
-                                "name": "Logs",
-                                "detail": "Every request and app error"
-                            }
-                        ]
-                    }
-                ]
-            },
-            "highlights": [
-                {
-                    "title": "The server is the referee",
-                    "text": "Answers aren't revealed before a game ends, and a game left open is closed by the server."
-                },
-                {
-                    "title": "Updates without downtime",
-                    "text": "A release backs up the database, migrates it, then swaps the API while people keep playing."
-                },
-                {
-                    "title": "Many games, one engine",
-                    "text": "Dozens of games share the same interface for content, timing and scoring, so adding one doesn't touch the rest."
-                },
-                {
-                    "title": "Tested under load",
-                    "text": "Load tests and full simulated seasons run on separate copies, never on the live system."
-                }
-            ],
-            "context": "Live in production",
             "in_cv": false
         },
         {
@@ -707,6 +460,16 @@
                 {
                     "title": "Predict",
                     "text": "A separate API serves fraud and credit predictions."
+                }
+            ],
+            "highlights": [
+                {
+                    "title": "Deletes are handled",
+                    "text": "Rows deleted at the source are marked in Silver instead of silently staying."
+                },
+                {
+                    "title": "Observable end to end",
+                    "text": "OpenTelemetry sends logs, traces and metrics to Grafana."
                 }
             ],
             "architecture": {
@@ -774,16 +537,6 @@
                     }
                 ]
             },
-            "highlights": [
-                {
-                    "title": "Deletes are handled",
-                    "text": "Rows deleted at the source are marked in Silver instead of silently staying."
-                },
-                {
-                    "title": "Observable end to end",
-                    "text": "OpenTelemetry sends logs, traces and metrics to Grafana."
-                }
-            ],
             "project_url": "https://github.com/CharbelDaher34/open-source-lakehouse",
             "in_cv": true
         },
@@ -824,6 +577,20 @@
                 {
                     "title": "Remember",
                     "text": "Cookies, history and a screenshot of each step are saved, so a session can be resumed or replayed."
+                }
+            ],
+            "highlights": [
+                {
+                    "title": "Safe by default",
+                    "text": "Risky actions are denied unless someone allows them."
+                },
+                {
+                    "title": "You can take the wheel",
+                    "text": "Take control to pass a login check, then hand it back. Only one of you drives at a time."
+                },
+                {
+                    "title": "Any one provider",
+                    "text": "It works with a single Anthropic, OpenAI or Google key."
                 }
             ],
             "architecture": {
@@ -886,20 +653,6 @@
                     }
                 ]
             },
-            "highlights": [
-                {
-                    "title": "Safe by default",
-                    "text": "Risky actions are denied unless someone allows them."
-                },
-                {
-                    "title": "You can take the wheel",
-                    "text": "Take control to pass a login check, then hand it back. Only one of you drives at a time."
-                },
-                {
-                    "title": "Any one provider",
-                    "text": "It works with a single Anthropic, OpenAI or Google key."
-                }
-            ],
             "project_url": "https://github.com/CharbelDaher34/agentic-browser",
             "in_cv": true
         },
@@ -941,6 +694,16 @@
                 {
                     "title": "Ask",
                     "text": "The chat agent searches, summarises and links back to its sources."
+                }
+            ],
+            "highlights": [
+                {
+                    "title": "Models are versioned",
+                    "text": "MLflow tracks every trained model and serves the chosen one."
+                },
+                {
+                    "title": "Answers show their sources",
+                    "text": "Each result keeps its topic, sentiment and relevance."
                 }
             ],
             "architecture": {
@@ -1000,16 +763,6 @@
                     }
                 ]
             },
-            "highlights": [
-                {
-                    "title": "Models are versioned",
-                    "text": "MLflow tracks every trained model and serves the chosen one."
-                },
-                {
-                    "title": "Answers show their sources",
-                    "text": "Each result keeps its topic, sentiment and relevance."
-                }
-            ],
             "project_url": "https://github.com/CharbelDaher34/ANIP",
             "in_cv": true
         },
@@ -1049,6 +802,16 @@
                 {
                     "title": "Reply",
                     "text": "The results are merged into one answer and spoken back."
+                }
+            ],
+            "highlights": [
+                {
+                    "title": "Parallel by design",
+                    "text": "Independent tools run together instead of waiting in line."
+                },
+                {
+                    "title": "Finds the button anyway",
+                    "text": "The web agent tries several ways to find an element before giving up."
                 }
             ],
             "architecture": {
@@ -1103,16 +866,6 @@
                     }
                 ]
             },
-            "highlights": [
-                {
-                    "title": "Parallel by design",
-                    "text": "Independent tools run together instead of waiting in line."
-                },
-                {
-                    "title": "Finds the button anyway",
-                    "text": "The web agent tries several ways to find an element before giving up."
-                }
-            ],
             "project_url": "https://github.com/CharbelDaher34/jarvis",
             "in_cv": true
         },
@@ -1153,6 +906,16 @@
                 {
                     "title": "Translate",
                     "text": "The result becomes a native query, and can be run right away."
+                }
+            ],
+            "highlights": [
+                {
+                    "title": "Mistakes fail early",
+                    "text": "A column that doesn't exist fails validation, before the database is touched."
+                },
+                {
+                    "title": "One interface, four kinds of source",
+                    "text": "The same question format works for SQL, MongoDB, Elasticsearch and CSV files."
                 }
             ],
             "architecture": {
@@ -1207,16 +970,6 @@
                     }
                 ]
             },
-            "highlights": [
-                {
-                    "title": "Mistakes fail early",
-                    "text": "A column that doesn't exist fails validation, before the database is touched."
-                },
-                {
-                    "title": "One interface, four kinds of source",
-                    "text": "The same question format works for SQL, MongoDB, Elasticsearch and CSV files."
-                }
-            ],
             "project_url": "https://github.com/CharbelDaher34/structured-db-agnostic-query-builder",
             "in_cv": false
         },
@@ -1257,6 +1010,16 @@
                 {
                     "title": "Export",
                     "text": "A script merges the result and converts it to GGUF, with optional compression."
+                }
+            ],
+            "highlights": [
+                {
+                    "title": "Shown on two tasks",
+                    "text": "The repository includes entity extraction and persona chat."
+                },
+                {
+                    "title": "Small on purpose",
+                    "text": "The default model has 0.6 billion parameters, so experiments stay cheap."
                 }
             ],
             "architecture": {
@@ -1311,16 +1074,6 @@
                     }
                 ]
             },
-            "highlights": [
-                {
-                    "title": "Shown on two tasks",
-                    "text": "The repository includes entity extraction and persona chat."
-                },
-                {
-                    "title": "Small on purpose",
-                    "text": "The default model has 0.6 billion parameters, so experiments stay cheap."
-                }
-            ],
             "project_url": "https://github.com/CharbelDaher34/NER-Finetuning",
             "in_cv": true
         },
@@ -1361,6 +1114,12 @@
                 {
                     "title": "Manage",
                     "text": "Admins change users, plans and tools through an API."
+                }
+            ],
+            "highlights": [
+                {
+                    "title": "Easy to extend",
+                    "text": "A new tool is one class added to the registry."
                 }
             ],
             "architecture": {
@@ -1407,12 +1166,6 @@
                     }
                 ]
             },
-            "highlights": [
-                {
-                    "title": "Easy to extend",
-                    "text": "A new tool is one class added to the registry."
-                }
-            ],
             "project_url": "https://github.com/CharbelDaher34/whatsapp_agent",
             "in_cv": true
         },
@@ -1450,6 +1203,7 @@
                     "text": "Vercel hosts the result."
                 }
             ],
+            "highlights": [],
             "architecture": {
                 "caption": "One file in, one website out.",
                 "layers": [
@@ -1481,7 +1235,6 @@
                     }
                 ]
             },
-            "highlights": [],
             "project_url": "https://github.com/CharbelDaher34/personal_website",
             "in_cv": false
         }

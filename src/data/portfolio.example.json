@@ -69,42 +69,6 @@
                     "text": "What happens next."
                 }
             ],
-            "architecture": {
-                "caption": "One line that explains the diagram.",
-                "layers": [
-                    {
-                        "label": "App",
-                        "nodes": [
-                            {
-                                "name": "Website",
-                                "detail": "What people see"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Backend",
-                        "nodes": [
-                            {
-                                "name": "API",
-                                "detail": "The rules"
-                            },
-                            {
-                                "name": "Worker",
-                                "detail": "Slow jobs"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Data",
-                        "nodes": [
-                            {
-                                "name": "Database",
-                                "detail": "What is stored"
-                            }
-                        ]
-                    }
-                ]
-            },
             "highlights": [
                 {
                     "title": "A choice you're proud of",
