@@ -1,8 +1,8 @@
-import portfolioData from "@/data/portfolio.json";
+import { portfolio } from "@/lib/portfolio";
 import { ProjectsList } from "@/components/ProjectsList";
 
 export default function ProjectsPage() {
-    const projects = portfolioData.projects;
+    const projects = portfolio.projects;
 
     return (
         <div className="container pt-28 pb-12 md:pb-24">

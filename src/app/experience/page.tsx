@@ -1,8 +1,8 @@
-import portfolioData from "@/data/portfolio.json";
+import { portfolio } from "@/lib/portfolio";
 import { ExperienceList } from "@/components/ExperienceList";
 
 export default function ExperiencePage() {
-    const experience = portfolioData.experience;
+    const experience = portfolio.experience;
 
     if (!experience || experience.length === 0) {
         return (

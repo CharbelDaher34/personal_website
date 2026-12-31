@@ -9,7 +9,13 @@
         "bio": "My journey into technology began at university, where I started with absolutely no prior coding knowledge. During my first year, I discovered my passion for programming and quickly dove deep into the world of Artificial Intelligence. I started by taking courses on Coursera, specifically from DeepLearning.AI, which laid the foundation for my understanding of machine learning and neural networks.\n\nTo solidify my knowledge, I adopted a hands-on approach, building numerous projects that challenged me to apply what I was learning. This practical experience proved invaluable as I transitioned into professional roles, starting with internships where I honed my skills in real-world environments.\n\nSince then, I have been on a continuous path of learning and growth. I am constantly exploring new technologies, refining my craft, and pushing the boundaries of what I can build. Today, as an AI Engineer, I combine that initial spark of curiosity with years of dedicated practice to create intelligent, efficient, and impactful software solutions.",
         "location": "Beirut, Lebanon",
         "profile_photo": "/images/profile.webp",
-        "cv_url": "/cv.pdf"
+        "headline": {
+            "before": "Building",
+            "highlight": "Intelligent",
+            "after": "Software"
+        },
+        "tagline": "I bridge the gap between advanced AI models and intuitive user experiences, creating software that thinks.",
+        "seo_description": "Portfolio of Charbel Daher, an AI Engineer specializing in LLMs and Agentic AI."
     },
     "education": [
         {
@@ -27,7 +33,7 @@
             "location": "Riyadh, Saudi Arabia",
             "start_date": "October 2026",
             "end_date": "Present",
-            "description": "",
+            "description": "Designing and implementing AI use cases for the digital banking branch, as part of a team.",
             "logo": "/images/logos/eurisko.png"
         },
         {
@@ -38,6 +44,10 @@
             "end_date": "October 2026",
             "description": "",
             "logo": "/images/logos/eurisko.png",
+            "cv_achievements": [
+                "Built an end-to-end workflow builder that lets non-technical users design, configure and deploy automated workflows, and embed them in other systems.",
+                "Architected the foundation of a modular AI banking suite: reusable AI use cases for multiple banking clients."
+            ],
             "achievements": [
                 "Developed a shopping agent platform on the UCP protocol, covering product discovery and checkout.",
                 "Delivered several agentic AI proofs of concept for enterprise clients.",
@@ -238,7 +248,8 @@
                     "text": "Each step can retry, take another path or carry on flagged, so one outage doesn't have to end the run."
                 }
             ],
-            "context": "Personal project"
+            "context": "Personal project",
+            "in_cv": false
         },
         {
             "title": "DXP AI",
@@ -364,7 +375,8 @@
                     "text": "A set of reference conversations runs the real model against a simulated bank."
                 }
             ],
-            "context": "Personal project"
+            "context": "Personal project",
+            "in_cv": false
         },
         {
             "title": "AI Banking Suite",
@@ -512,7 +524,8 @@
                     "text": "Decisions and model calls are written to a hash-chained log, so a changed or missing record shows up."
                 }
             ],
-            "context": "Personal project"
+            "context": "Personal project",
+            "in_cv": false
         },
         {
             "title": "Live Multiplayer Game Platform",
@@ -652,7 +665,8 @@
                     "text": "Load tests and full simulated seasons run on separate copies, never on the live system."
                 }
             ],
-            "context": "Live in production"
+            "context": "Live in production",
+            "in_cv": false
         },
         {
             "title": "Open-Source Lakehouse",
@@ -770,7 +784,8 @@
                     "text": "OpenTelemetry sends logs, traces and metrics to Grafana."
                 }
             ],
-            "project_url": "https://github.com/CharbelDaher34/open-source-lakehouse"
+            "project_url": "https://github.com/CharbelDaher34/open-source-lakehouse",
+            "in_cv": true
         },
         {
             "title": "Agentic Browser",
@@ -885,7 +900,8 @@
                     "text": "It works with a single Anthropic, OpenAI or Google key."
                 }
             ],
-            "project_url": "https://github.com/CharbelDaher34/agentic-browser"
+            "project_url": "https://github.com/CharbelDaher34/agentic-browser",
+            "in_cv": true
         },
         {
             "title": "ANIP: Automated News Intelligence Pipeline",
@@ -994,7 +1010,8 @@
                     "text": "Each result keeps its topic, sentiment and relevance."
                 }
             ],
-            "project_url": "https://github.com/CharbelDaher34/ANIP"
+            "project_url": "https://github.com/CharbelDaher34/ANIP",
+            "in_cv": true
         },
         {
             "title": "Jarvis Voice Assistant",
@@ -1096,7 +1113,8 @@
                     "text": "The web agent tries several ways to find an element before giving up."
                 }
             ],
-            "project_url": "https://github.com/CharbelDaher34/jarvis"
+            "project_url": "https://github.com/CharbelDaher34/jarvis",
+            "in_cv": true
         },
         {
             "title": "Structured Query Builder",
@@ -1199,7 +1217,8 @@
                     "text": "The same question format works for SQL, MongoDB, Elasticsearch and CSV files."
                 }
             ],
-            "project_url": "https://github.com/CharbelDaher34/structured-db-agnostic-query-builder"
+            "project_url": "https://github.com/CharbelDaher34/structured-db-agnostic-query-builder",
+            "in_cv": false
         },
         {
             "title": "Modular Training Framework",
@@ -1302,7 +1321,8 @@
                     "text": "The default model has 0.6 billion parameters, so experiments stay cheap."
                 }
             ],
-            "project_url": "https://github.com/CharbelDaher34/NER-Finetuning"
+            "project_url": "https://github.com/CharbelDaher34/NER-Finetuning",
+            "in_cv": true
         },
         {
             "title": "WhatsApp AI Agent",
@@ -1393,28 +1413,29 @@
                     "text": "A new tool is one class added to the registry."
                 }
             ],
-            "project_url": "https://github.com/CharbelDaher34/whatsapp_agent"
+            "project_url": "https://github.com/CharbelDaher34/whatsapp_agent",
+            "in_cv": true
         },
         {
             "title": "Personal Website",
             "slug": {
                 "current": "personal-website"
             },
-            "short_summary": "This site: a fast Next.js portfolio where projects, experience and diagrams all come from one content file.",
+            "short_summary": "This site, and a free template: fill in one file and get a portfolio, project diagrams and a matching PDF CV.",
             "featured": false,
             "tech_stack": [
                 "TypeScript",
                 "React",
                 "Next.js",
                 "Tailwind CSS",
-                "Resend",
+                "react-pdf",
                 "Vercel"
             ],
             "images": [
                 "/images/projects/personal-website.webp"
             ],
             "image_alt": "Illustration of one content file becoming a complete website",
-            "description": "The site you're reading. All of its content sits in one JSON file, so adding a project means adding data, not designing a page. The architecture diagrams are drawn from the same file as real text, so they stay readable on a phone.",
+            "description": "The site you're reading. All of its content sits in one file, and the pages, the diagrams and the PDF CV are all built from it, so they always match.\n\nIt's also a template. Anyone can copy it, put in their own information and publish it for free by following the steps in the README.",
             "steps": [
                 {
                     "title": "Write",
@@ -1422,7 +1443,7 @@
                 },
                 {
                     "title": "Build",
-                    "text": "Next.js turns it into static pages."
+                    "text": "Next.js turns it into static pages and a CV."
                 },
                 {
                     "title": "Ship",
@@ -1449,7 +1470,11 @@
                                 "detail": "Static pages"
                             },
                             {
-                                "name": "Contact route",
+                                "name": "CV",
+                                "detail": "PDF from the same data"
+                            },
+                            {
+                                "name": "Contact form",
                                 "detail": "Sends email with Resend"
                             }
                         ]
@@ -1457,75 +1482,78 @@
                 ]
             },
             "highlights": [],
-            "project_url": "https://github.com/CharbelDaher34/personal_website"
+            "project_url": "https://github.com/CharbelDaher34/personal_website",
+            "in_cv": false
         }
     ],
     "certifications": [
         {
             "name": "MCP: Build Rich-Context AI Apps with Anthropic",
             "logo": "/images/logos/deeplearning-ai.png",
-            "certificate_photo": "/images/certifications/mcp-anthropic.png",
-            "url": "https://www.deeplearning.ai/short-courses/mcp-build-rich-context-ai-apps-with-anthropic/"
+            "url": "https://www.deeplearning.ai/short-courses/mcp-build-rich-context-ai-apps-with-anthropic/",
+            "issuer": "DeepLearning.AI"
         },
         {
             "name": "Post-training of LLMs",
             "logo": "/images/logos/deeplearning-ai.png",
-            "certificate_photo": "/images/certifications/post-training-llms.png",
-            "url": "https://www.deeplearning.ai/short-courses/post-training-of-llms/"
+            "url": "https://www.deeplearning.ai/short-courses/post-training-of-llms/",
+            "issuer": "DeepLearning.AI"
         },
         {
             "name": "Reinforcement Fine-Tuning LLMs With GRPO",
             "logo": "/images/logos/deeplearning-ai.png",
-            "certificate_photo": "/images/certifications/rft-llms-grpo.png",
-            "url": "https://www.deeplearning.ai/short-courses/reinforcement-fine-tuning-llms-grpo/"
+            "url": "https://www.deeplearning.ai/short-courses/reinforcement-fine-tuning-llms-grpo/",
+            "issuer": "DeepLearning.AI"
         },
         {
             "name": "Building Machine Learning Systems",
-            "logo": "/images/logos/mlschool.png",
-            "certificate_photo": "/images/certifications/building-ml-systems.png",
-            "url": "https://www.ml.school/"
+            "url": "https://www.ml.school/",
+            "issuer": "ML School"
         },
         {
             "name": "IBM Full Stack Software Developer Specialization",
             "logo": "/images/logos/ibm.png",
-            "certificate_photo": "/images/certifications/ibm-fullstack.png",
-            "url": "https://www.coursera.org/professional-certificates/ibm-full-stack-cloud-developer"
+            "url": "https://www.coursera.org/professional-certificates/ibm-full-stack-cloud-developer",
+            "issuer": "IBM",
+            "date": "October 2023"
         },
         {
             "name": "Artificial Intelligence Bootcamp",
             "logo": "/images/logos/zaka.png",
-            "certificate_photo": "/images/certifications/zaka-ai-bootcamp.png",
-            "url": "https://zaka.ai/artificial-intelligence-bootcamp/"
+            "url": "https://zaka.ai/artificial-intelligence-bootcamp/",
+            "issuer": "Zaka"
         },
         {
             "name": "Python for Everybody Specialization",
             "logo": "/images/logos/university-of-michigan.png",
-            "certificate_photo": "/images/certifications/python-for-everybody.png",
-            "url": "https://www.coursera.org/specializations/python"
+            "url": "https://www.coursera.org/specializations/python",
+            "issuer": "University of Michigan"
         },
         {
             "name": "DeepLearning.AI TensorFlow Developer Specialization",
             "logo": "/images/logos/deeplearning-ai.png",
-            "certificate_photo": "/images/certifications/tensorflow-developer.png",
-            "url": "https://www.deeplearning.ai/courses/tensorflow-developer-professional-certificate/"
+            "url": "https://www.deeplearning.ai/courses/tensorflow-developer-professional-certificate/",
+            "issuer": "DeepLearning.AI"
         },
         {
             "name": "Deep Learning Specialization",
             "logo": "/images/logos/deeplearning-ai.png",
-            "certificate_photo": "/images/certifications/deep-learning-specialization.png",
-            "url": "https://www.deeplearning.ai/courses/deep-learning-specialization/"
+            "url": "https://www.deeplearning.ai/courses/deep-learning-specialization/",
+            "issuer": "DeepLearning.AI",
+            "date": "September 2022"
         },
         {
             "name": "Applied Data Science with Python Specialization",
             "logo": "/images/logos/university-of-michigan.png",
-            "certificate_photo": "/images/certifications/applied-data-science-python.png",
-            "url": "https://www.coursera.org/specializations/data-science-python"
+            "url": "https://www.coursera.org/specializations/data-science-python",
+            "issuer": "University of Michigan",
+            "date": "May 2022"
         },
         {
             "name": "Google Data Analytics Specialization",
             "logo": "/images/logos/google.png",
-            "certificate_photo": "/images/certifications/google-data-analytics.png",
-            "url": "https://www.coursera.org/professional-certificates/google-data-analytics"
+            "url": "https://www.coursera.org/professional-certificates/google-data-analytics",
+            "issuer": "Google"
         }
     ],
     "services": [
@@ -1544,5 +1572,56 @@
             "description": "Robust and scalable backend solutions using Python FastAPI. specialized in high-performance APIs and microservices.",
             "icon": "Terminal"
         }
+    ],
+    "skills": [
+        {
+            "label": "AI",
+            "items": [
+                "LLMs",
+                "Agent-based systems",
+                "PydanticAI",
+                "MCP",
+                "RAG",
+                "Docling",
+                "Machine learning",
+                "Computer vision",
+                "NLP"
+            ]
+        },
+        {
+            "label": "Backend",
+            "items": [
+                "Python",
+                "FastAPI",
+                "SQLModel",
+                "SQLAlchemy",
+                "C++"
+            ]
+        },
+        {
+            "label": "Data",
+            "items": [
+                "PostgreSQL",
+                "MySQL",
+                "Elasticsearch",
+                "MongoDB",
+                "Kafka",
+                "Spark",
+                "Airflow"
+            ]
+        },
+        {
+            "label": "Tools",
+            "items": [
+                "Docker",
+                "Kubernetes",
+                "Git"
+            ]
+        }
+    ],
+    "languages": [
+        "Arabic",
+        "English",
+        "French"
     ]
 }

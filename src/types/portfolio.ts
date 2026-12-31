@@ -14,6 +14,7 @@ export interface Project {
     short_summary: string;
     featured: boolean;
     context?: string;
+    in_cv?: boolean;
     images?: string[];
     image_alt?: string;
     tech_stack: string[];
@@ -33,6 +34,8 @@ export interface ExperienceJob {
     end_date?: string;
     description: string;
     achievements?: string[];
+    /** Extra lines that appear only in the CV. */
+    cv_achievements?: string[];
     logo?: string;
 }
 
@@ -47,21 +50,32 @@ export interface Education {
 export interface Certification {
     name: string;
     logo?: string;
-    certificate_photo?: string;
+    issuer: string;
+    date?: string;
     url?: string;
 }
 
 export interface PersonalInfo {
     name: string;
     email: string;
-    phone: string;
-    linkedin: string;
-    github: string;
+    phone?: string;
+    linkedin?: string;
+    github?: string;
     role: string;
+    headline: { before: string; highlight: string; after: string };
+    tagline: string;
+    seo_description: string;
     bio: string;
     location: string;
     profile_photo?: string;
+    /** Set only to use your own PDF in place of the generated CV. */
     cv_url?: string;
+}
+
+export interface Service {
+    title: string;
+    description: string;
+    icon: string;
 }
 
 export interface PortfolioData {
@@ -69,5 +83,8 @@ export interface PortfolioData {
     education: Education[];
     experience: ExperienceJob[];
     projects: Project[];
+    skills: { label: string; items: string[] }[];
+    languages: string[];
+    services: Service[];
     certifications: Certification[];
 }

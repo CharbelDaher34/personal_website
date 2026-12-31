@@ -27,7 +27,7 @@ export function FeaturedProjectsSection({ projects }: { projects: Project[] }) {
                             Featured Projects
                         </h2>
                         <p className="max-w-[600px] text-lg text-muted-foreground md:text-xl">
-                            AI platforms for business and banking, and a live app with real players.
+                            The work I&apos;m most proud of, and how it&apos;s built.
                         </p>
                     </motion.div>
 

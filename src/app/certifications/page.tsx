@@ -1,8 +1,8 @@
-import portfolioData from "@/data/portfolio.json";
+import { portfolio } from "@/lib/portfolio";
 import { CertificationsList } from "@/components/CertificationsList";
 
 export default function CertificationsPage() {
-    const certifications = portfolioData.certifications;
+    const certifications = portfolio.certifications;
 
     if (!certifications || certifications.length === 0) {
         return (

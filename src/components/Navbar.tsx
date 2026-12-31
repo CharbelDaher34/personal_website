@@ -4,20 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Heart } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const navItems = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Experience", href: "/experience" },
-    { name: "Projects", href: "/projects" },
-    { name: "Certifications", href: "/certifications" },
-    { name: "Contact", href: "/contact" },
-];
-
-export function Navbar() {
+export function Navbar({ name, items }: { name: string; items: { name: string; href: string }[] }) {
     const pathname = usePathname();
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
@@ -45,13 +36,13 @@ export function Navbar() {
             >
                 <Link href="/" className="flex items-center space-x-2 z-50">
                     <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-white/60">
-                        Charbel<span className="text-primary">.</span>
+                        {name}<span className="text-primary">.</span>
                     </span>
                 </Link>
 
                 {/* Desktop Nav */}
                 <div className="hidden md:flex items-center gap-1">
-                    {navItems.map((item) => (
+                    {items.map((item) => (
                         <Link
                             key={item.href}
                             href={item.href}
@@ -74,17 +65,12 @@ export function Navbar() {
                     ))}
                 </div>
 
-                <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
-                    <span className="text-xs text-muted-foreground">Powered by</span>
-                    <span className="text-xs font-semibold text-white">Google's Antigravity</span>
-                    <Heart className="h-3 w-3 fill-red-500 text-red-500" />
-                </div>
-
                 {/* Mobile Nav Toggle */}
                 <Button
                     variant="ghost"
                     className="md:hidden z-50 relative"
                     size="icon"
+                    aria-label={isOpen ? "Close menu" : "Open menu"}
                     onClick={() => setIsOpen(!isOpen)}
                 >
                     {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -100,7 +86,7 @@ export function Navbar() {
                             transition={{ duration: 0.2 }}
                             className="absolute top-full left-0 right-0 mt-2 p-4 bg-card/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl md:hidden flex flex-col gap-2 mx-auto w-full"
                         >
-                            {navItems.map((item) => (
+                            {items.map((item) => (
                                 <Link
                                     key={item.href}
                                     href={item.href}

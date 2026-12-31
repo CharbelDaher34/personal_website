@@ -1,94 +1,30 @@
-"use client";
-
 import Image from "next/image";
-import Link from "next/link";
-import { Certification } from "@/types/portfolio";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ExternalLink } from "lucide-react";
-import { motion } from "framer-motion";
+import { Certification } from "@/types/portfolio";
 
 export function CertificationsList({ certifications }: { certifications: Certification[] }) {
     return (
-        <div className="grid gap-8 md:grid-cols-2">
-            {certifications.map((cert, index) => (
-                <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    className="h-full"
-                >
-                    <Card className="group relative h-full overflow-hidden border-white/5 bg-black/20 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/20 hover:border-primary/30">
-                        {/* Gradient Glow Effect */}
-                        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
-                        {/* Certificate Image Area */}
-                        <div className="relative h-72 w-full overflow-hidden bg-black/40">
-                            {cert.certificate_photo ? (
-                                <>
-                                    {/* Blur Background */}
-                                    <div className="absolute inset-0 opacity-30 blur-xl transition-opacity duration-500 group-hover:opacity-50">
-                                        <Image
-                                            src={cert.certificate_photo}
-                                            alt=""
-                                            fill
-                                            className="object-cover"
-                                        />
-                                    </div>
-                                    {/* Main Image */}
-                                    <Image
-                                        src={cert.certificate_photo}
-                                        alt={cert.name}
-                                        fill
-                                        className="object-contain p-6 transition-transform duration-700 group-hover:scale-105"
-                                    />
-                                </>
-                            ) : (
-                                <div className="flex h-full items-center justify-center bg-white/5">
-                                    <span className="text-muted-foreground">No Preview</span>
-                                </div>
-                            )}
-
-                            {/* Overlay Action */}
-                            <div className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:opacity-100">
-                                {cert.url && (
-                                    <Link
-                                        href={cert.url}
-                                        target="_blank"
-                                        className="inline-flex items-center gap-2 rounded-full bg-white/10 px-8 py-3 text-base font-medium text-white backdrop-blur-md transition-all hover:bg-white/20 hover:scale-105"
-                                    >
-                                        Open it <ExternalLink className="h-5 w-5" />
-                                    </Link>
-                                )}
-                            </div>
-                        </div>
-
-                        <CardHeader className="relative space-y-4 p-8">
-                            <div className="flex items-start justify-between gap-6">
-                                <div className="space-y-2 flex-1">
-                                    <CardTitle className="text-xl font-bold leading-tight text-white transition-colors group-hover:text-primary">
-                                        {cert.name}
-                                    </CardTitle>
-                                    <p className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
-                                        Certification
-                                    </p>
-                                </div>
-                                {cert.logo && (
-                                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-white/10 bg-white/5 p-2 shadow-inner">
-                                        <Image
-                                            src={cert.logo}
-                                            alt="Issuer Logo"
-                                            fill
-                                            className="object-cover"
-                                        />
-                                    </div>
-                                )}
-                            </div>
-                        </CardHeader>
-                    </Card>
-                </motion.div>
+        <ul className="mx-auto max-w-3xl divide-y divide-white/10">
+            {certifications.map((cert) => (
+                <li key={cert.name} className="flex items-center gap-4 py-5">
+                    <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white">
+                        {cert.logo ? (
+                            <Image src={cert.logo} alt="" fill sizes="48px" className="object-contain p-1.5" />
+                        ) : (
+                            <span className="font-bold text-background">{cert.issuer.split(" ").map((word) => word[0]).join("").slice(0, 2)}</span>
+                        )}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                        <p className="font-semibold leading-snug">{cert.name}</p>
+                        <p className="mt-1 text-sm text-muted-foreground">{[cert.issuer, cert.date].filter(Boolean).join(", ")}</p>
+                    </div>
+                    {cert.url && (
+                        <a href={cert.url} target="_blank" rel="noopener noreferrer" aria-label={`View course: ${cert.name}`} className="p-2 text-muted-foreground transition-colors hover:text-foreground">
+                            <ExternalLink className="h-5 w-5" />
+                        </a>
+                    )}
+                </li>
             ))}
-        </div>
+        </ul>
     );
 }

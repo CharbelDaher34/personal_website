@@ -1,0 +1,150 @@
+{
+    "personalInfo": {
+        "name": "Alex Doe",
+        "email": "alex@example.com",
+        "phone": "+1 555 0100",
+        "linkedin": "https://www.linkedin.com/",
+        "github": "https://github.com/",
+        "role": "Software Engineer",
+        "headline": {
+            "before": "Building",
+            "highlight": "Useful",
+            "after": "Software"
+        },
+        "tagline": "I turn messy problems into simple tools people enjoy using.",
+        "seo_description": "Portfolio of Alex Doe, a software engineer.",
+        "bio": "Write two or three short paragraphs about yourself here.\n\nLeave an empty line between paragraphs. You can use **bold** and [links](https://example.com).",
+        "location": "Your City, Country"
+    },
+    "education": [
+        {
+            "school": "Your University",
+            "degree": "BSc in Computer Science",
+            "location": "City, Country",
+            "startDate": "September 2018",
+            "endDate": "June 2022"
+        }
+    ],
+    "experience": [
+        {
+            "job_title": "Software Engineer",
+            "company": "Company Name",
+            "location": "City, Country",
+            "start_date": "July 2022",
+            "end_date": "Present",
+            "description": "One sentence about the role.",
+            "achievements": [
+                "Something you built, and what it changed.",
+                "Another result, with a number if you have one."
+            ],
+            "cv_achievements": [
+                "A line that shows only in the CV, not on the website."
+            ]
+        }
+    ],
+    "projects": [
+        {
+            "title": "Example Project",
+            "slug": {
+                "current": "example-project"
+            },
+            "short_summary": "One sentence that says what it does and for whom.",
+            "featured": true,
+            "in_cv": true,
+            "context": "Personal project",
+            "tech_stack": [
+                "TypeScript",
+                "React",
+                "PostgreSQL"
+            ],
+            "description": "What problem does it solve? Explain it to someone who has never seen it.",
+            "project_url": "https://github.com/",
+            "steps": [
+                {
+                    "title": "First",
+                    "text": "What happens first."
+                },
+                {
+                    "title": "Then",
+                    "text": "What happens next."
+                }
+            ],
+            "architecture": {
+                "caption": "One line that explains the diagram.",
+                "layers": [
+                    {
+                        "label": "App",
+                        "nodes": [
+                            {
+                                "name": "Website",
+                                "detail": "What people see"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Backend",
+                        "nodes": [
+                            {
+                                "name": "API",
+                                "detail": "The rules"
+                            },
+                            {
+                                "name": "Worker",
+                                "detail": "Slow jobs"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Data",
+                        "nodes": [
+                            {
+                                "name": "Database",
+                                "detail": "What is stored"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "highlights": [
+                {
+                    "title": "A choice you're proud of",
+                    "text": "Why you made it, and what it gives."
+                }
+            ]
+        }
+    ],
+    "skills": [
+        {
+            "label": "Languages",
+            "items": [
+                "TypeScript",
+                "Python"
+            ]
+        },
+        {
+            "label": "Tools",
+            "items": [
+                "Docker",
+                "Git"
+            ]
+        }
+    ],
+    "languages": [
+        "English"
+    ],
+    "certifications": [
+        {
+            "name": "Example Certificate",
+            "issuer": "Issuer Name",
+            "date": "May 2024",
+            "url": "https://example.com"
+        }
+    ],
+    "services": [
+        {
+            "title": "Web Development",
+            "description": "A sentence about what you offer.",
+            "icon": "Globe"
+        }
+    ]
+}

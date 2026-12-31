@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { Education } from "@/types/portfolio";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

@@ -5,6 +5,7 @@ import { Brain, Globe, Terminal, Users, ArrowRight } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { Service } from "@/types/portfolio";
 
 // Map icon strings to components
 const iconMap = {
@@ -13,12 +14,6 @@ const iconMap = {
     Terminal: Terminal,
     Globe: Globe,
 };
-
-interface Service {
-    title: string;
-    description: string;
-    icon: string;
-}
 
 export function ServicesSection({ services }: { services: Service[] }) {
     return (
@@ -39,7 +34,7 @@ export function ServicesSection({ services }: { services: Service[] }) {
                             Services & Expertise
                         </h2>
                         <p className="max-w-[700px] text-lg text-muted-foreground md:text-xl">
-                            Leveraging cutting-edge AI and engineering skills to deliver impactful solutions.
+                            What I can help you with.
                         </p>
                     </motion.div>
                 </div>

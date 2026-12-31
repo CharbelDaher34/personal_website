@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import portfolioData from "@/data/portfolio.json";
+import { portfolio } from "@/lib/portfolio";
 
 export async function POST(request: Request) {
     try {
@@ -10,7 +10,7 @@ export async function POST(request: Request) {
         // Resend reports a failed send in `error`; it does not throw.
         const { error } = await resend.emails.send({
             from: "Portfolio Contact <onboarding@resend.dev>",
-            to: [portfolioData.personalInfo.email],
+            to: [portfolio.personalInfo.email],
             subject: `New Contact Form Submission from ${name}`,
             replyTo: email,
             text: `Name: ${name}\nEmail: ${email}\n\n${message}`,

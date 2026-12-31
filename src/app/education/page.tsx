@@ -1,8 +1,8 @@
-import portfolioData from "@/data/portfolio.json";
+import { portfolio } from "@/lib/portfolio";
 import { EducationList } from "@/components/EducationList";
 
 export default function EducationPage() {
-    const education = portfolioData.education;
+    const education = portfolio.education;
 
     if (!education || education.length === 0) {
         return (

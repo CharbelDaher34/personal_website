@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import portfolioData from "@/data/portfolio.json";
+import { portfolio } from "@/lib/portfolio";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Github, ArrowLeft } from "lucide-react";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { ImageCarousel } from "@/components/ImageCarousel";
-import { Project } from "@/types/portfolio";
 
 interface ProjectDetailPageProps {
     params: Promise<{
@@ -16,20 +15,20 @@ interface ProjectDetailPageProps {
 }
 
 export async function generateStaticParams() {
-    return portfolioData.projects.map((project) => ({
+    return portfolio.projects.map((project) => ({
         slug: project.slug.current,
     }));
 }
 
 export async function generateMetadata({ params }: ProjectDetailPageProps) {
     const { slug } = await params;
-    const project = portfolioData.projects.find((p) => p.slug.current === slug);
-    return project ? { title: `${project.title} - Charbel Daher`, description: project.short_summary } : {};
+    const project = portfolio.projects.find((p) => p.slug.current === slug);
+    return project ? { title: `${project.title} - ${portfolio.personalInfo.name}`, description: project.short_summary } : {};
 }
 
 export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
     const { slug } = await params;
-    const project = (portfolioData.projects as Project[]).find((p) => p.slug.current === slug);
+    const project = portfolio.projects.find((p) => p.slug.current === slug);
 
     if (!project) {
         notFound();

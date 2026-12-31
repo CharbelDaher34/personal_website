@@ -1,190 +1,120 @@
-# Personal Portfolio Website
+# Personal website and CV, from one file
 
-A modern, responsive personal portfolio website built with Next.js 14, TypeScript, Tailwind CSS, and local JSON data.
+A portfolio website you can make your own. You fill in one file, and it gives you:
 
-## ✨ Features
+- a website with your projects, experience, education and certifications
+- a page for each project, with an architecture diagram drawn from your text
+- a CV as a PDF, built from the same information, so the two always match
 
-- **Modern Design**: Beautiful, responsive design with vibrant colors and smooth animations
-- **Data Driven**: Content managed via a local JSON file for easy updates
-- **Fully Responsive**: Works perfectly on all devices
-- **Dark Mode Ready**: Includes dark mode support
-- **SEO Optimized**: Proper meta tags and semantic HTML
-- **Type Safe**: Built with TypeScript for reliability
+See it live: [personal-website-charbel.vercel.app](https://personal-website-charbel.vercel.app)
 
-## 📄 Pages
+## Make it yours
 
-- **Home**: Landing page with featured projects
-- **About**: Personal introduction and bio
-- **Experience**: Work experience timeline
-- **Education**: Educational background
-- **Projects**: Portfolio of projects with detailed pages
-- **Certifications**: Professional certifications and achievements
-- **Contact**: Contact form and information
+You need a free [GitHub](https://github.com) account and [Node.js](https://nodejs.org) 20.9 or newer.
 
-## 🚀 Getting Started
+### 1. Get your own copy
 
-### Prerequisites
+Fork this repository on GitHub, then download your fork:
 
-- Node.js 18+ installed
-- npm or yarn package manager
-
-### Installation
-
-1. Clone the repository:
 ```bash
-git clone <your-repo-url>
-cd persoanl
-```
-
-2. Install dependencies:
-```bash
+git clone https://github.com/YOUR-USERNAME/personal_website.git
+cd personal_website
 npm install
 ```
 
-3. Set up environment variables:
+### 2. Clear the current content
+
 ```bash
-cp env.example .env.local
+npm run start-fresh
 ```
 
-4. Run the development server:
+This replaces the current owner's content with a short example and empties `public/images`.
+
+### 3. Add your information
+
+Open `src/data/portfolio.json` and replace the example with your own details.
+
+| Part | What it's for |
+| --- | --- |
+| `personalInfo` | Your name, role, contact details, headline and bio |
+| `experience` | Your jobs, newest first |
+| `education` | Your studies |
+| `projects` | Your projects |
+| `skills`, `languages` | Shown in the CV |
+| `certifications` | Your certificates |
+| `services` | What you offer, on the home page |
+
+Good to know:
+
+- Don't need a part? Leave its list empty (`[]`) and it disappears.
+- Your phone number is optional. If you add it, it appears in the public CV.
+- In `projects`, `slug.current` is the page's address, so use small letters and dashes. `"featured": true` shows the project on the home page, and `"in_cv": true` adds it to the CV.
+- `steps`, `architecture`, `highlights`, `context` and `project_url` are optional.
+- In `experience`, lines in `cv_achievements` appear only in the CV. The file itself is public if your repository is, so don't write anything private in it.
+- Service icons can be `Users`, `Brain`, `Terminal` or `Globe`.
+
+### 4. Add your images
+
+Put them in `public/images`, then write their path in the file, starting with `/images/`:
+
+```json
+"profile_photo": "/images/me.jpg"
+```
+
+| Where | Field | Best size |
+| --- | --- | --- |
+| Your photo | `personalInfo.profile_photo` | Square |
+| A project | `images`, a list | 1600 x 900 |
+| A company or certificate | `logo` | Square |
+
+All images are optional.
+
+### 5. Look at it
+
 ```bash
 npm run dev
 ```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser
+Open [localhost:3000](http://localhost:3000) for the site and [localhost:3000/cv.pdf](http://localhost:3000/cv.pdf) for your CV.
 
-## 🛠️ Tech Stack
+Then run `npm run build`. If something is missing in your file, this tells you what.
 
-- **Framework**: [Next.js 14](https://nextjs.org/) (App Router)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **UI Components**: [shadcn/ui](https://ui.shadcn.com/)
-- **Email**: [Resend](https://resend.com/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Markdown**: [react-markdown](https://github.com/remarkjs/react-markdown)
-- **Carousel**: [react-responsive-carousel](https://www.npmjs.com/package/react-responsive-carousel)
+## Put it online for free
 
-## 📁 Project Structure
+1. Save your changes to GitHub:
 
-```
-/
-├── src/
-│   ├── app/                    # Next.js app router pages
-│   │   ├── about/
-│   │   ├── api/               # API routes
-│   │   ├── certifications/
-│   │   ├── contact/
-│   │   ├── education/
-│   │   ├── experience/
-│   │   ├── projects/
-│   │   │   └── [slug]/        # Dynamic project pages
-│   │   ├── layout.tsx
-│   │   ├── page.tsx           # Home page
-│   │   └── globals.css
-│   ├── components/            # Reusable components
-│   │   ├── ui/               # shadcn components
-│   │   ├── CertificationsList.tsx
-│   │   ├── EducationList.tsx
-│   │   ├── ExperienceList.tsx
-│   │   ├── FeaturedProjectsSection.tsx
-│   │   ├── Footer.tsx
-│   │   ├── HeroSection.tsx
-│   │   ├── ImageCarousel.tsx
-│   │   ├── MarkdownRenderer.tsx
-│   │   ├── Navbar.tsx
-│   │   ├── ProjectCard.tsx
-│   │   ├── ProjectsList.tsx
-│   │   ├── ServiceCard.tsx
-│   │   └── ServicesSection.tsx
-│   ├── data/                  # Data source
-│   │   └── portfolio.json     # Portfolio content
-│   └── lib/                   # Utilities
-│       └── utils.ts
-├── public/                    # Static assets
-└── package.json
-```
-
-## 🎨 Customization
-
-### Managing Content
-
-All content is managed through a single JSON file located at `src/data/portfolio.json`. You can edit this file to customize:
-- Personal Information & Bio
-- Work Experience
-- Education
-- Projects
-- Services
-- Certifications
-
-### Email Configuration
-
-To enable the contact form:
-
-1. Create an account at [Resend](https://resend.com/)
-2. Get your API Key
-3. Add it to `.env.local`:
    ```bash
-   RESEND_API_KEY=your_api_key_here
+   git add -A
+   git commit -m "Add my information"
+   git push
    ```
 
-### Styling
+2. Go to [vercel.com/new](https://vercel.com/new) and sign in with GitHub.
+3. Choose your repository and press **Deploy**. You don't need to change any settings.
 
-- **Colors**: Edit `src/app/globals.css` to change the color scheme
-- **Components**: Modify components in `src/components/`
-- **Layout**: Update `src/app/layout.tsx` for global layout changes
+You get a public link in a minute or two. After that, every push to GitHub updates the site and the CV.
 
-## 📝 Content Management
+**Your own domain:** in Vercel, open your project, then **Settings** and **Domains**.
 
-### Data Models
+## Turn on the contact form (optional)
 
-Each section uses the following data structure:
+Without this step, the contact page shows your email address and no form.
 
-**About**
-- title, bio (markdown), profile_photo, cv_url
+1. Create an account at [resend.com](https://resend.com) **with the same email as in your file**. On the free test sender, Resend delivers only to that address.
+2. Create an API key.
+3. In Vercel, open **Settings**, then **Environment Variables**, and add `RESEND_API_KEY` with your key.
+4. Deploy again: **Deployments**, then **Redeploy**.
 
-**Experience**
-- job_title, company, start_date, end_date, description (markdown), achievements, logo
+To try it on your computer, copy `env.example` to `.env.local` and put the key there.
 
-**Education**
-- degree, university, start_date, end_date, description (markdown), logo
+## Change the look
 
-**Projects**
-- title, slug, short_summary, description (markdown), project_url, tech_stack, images, video_url, featured
+- **Colours:** the variables at the top of `src/app/globals.css`. `--primary` is the main one.
+- **CV layout:** `src/components/CvDocument.tsx`.
+- **Your own CV file:** put it in `public`, for example `public/my-cv.pdf`, and set `"cv_url": "/my-cv.pdf"` in `personalInfo`.
 
-**Services**
-- title, tagline, description (markdown), icon, price_range
+The CV's built-in font covers English and Western European letters. For others, such as Arabic, [register a font](https://react-pdf.org/fonts) in the CV layout file.
 
-## 🚢 Deployment
+## Built with
 
-### Vercel (Recommended)
-
-1. Push your code to GitHub
-2. Import the repository in [Vercel](https://vercel.com)
-3. Add environment variables
-4. Deploy!
-
-### Other Platforms
-
-The site can be deployed on any platform that supports Next.js:
-- Netlify
-- AWS Amplify
-- Railway
-- Render
-
-## 📄 License
-
-This project is open source and available under the MIT License.
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome!
-
-## 👤 Author
-
-**Charbel Daher**
-- Website: [personal-website-charbel.vercel.app](https://personal-website-charbel.vercel.app/)
-- GitHub: [@CharbelDaher34](https://github.com/CharbelDaher34)
-
----
-
-Built with ❤️ using Next.js and Tailwind CSS
+Next.js, React, TypeScript, Tailwind CSS and react-pdf. Free to use under the [MIT License](LICENSE).

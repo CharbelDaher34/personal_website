@@ -8,13 +8,19 @@ export function ProjectCard({ project }: { project: Project }) {
         <Card className="group relative flex h-full flex-col overflow-hidden border-white/5 bg-black/20 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/20 hover:border-primary/30">
             {/* Image Section */}
             <div className="relative aspect-video w-full overflow-hidden">
+                {project.images?.[0] ? (
                 <Image
-                    src={project.images?.[0] || '/placeholder.jpg'}
+                    src={project.images[0]}
                     alt={project.image_alt ?? project.title}
                     sizes="(min-width: 768px) 50vw, 100vw"
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                 />
+                ) : (
+                    <div className="flex h-full items-center justify-center bg-primary/15 p-8 text-center text-2xl font-bold">
+                        {project.title}
+                    </div>
+                )}
             </div>
 
             <CardHeader className="space-y-2 p-6 pb-2">
