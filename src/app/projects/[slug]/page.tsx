@@ -6,7 +6,6 @@ import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Github, ArrowLeft } from "lucide-react";
-import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { diagrams } from "@/diagrams";
 import { ImageCarousel } from "@/components/ImageCarousel";
 
@@ -113,10 +112,10 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                     </section>
                 )}
 
-                {(Diagram || project.architecture) && (
+                {Diagram && (
                     <section className="space-y-6 pt-8">
                         <h2 className="text-2xl font-bold md:text-3xl">Architecture</h2>
-                        {Diagram ? <Diagram /> : project.architecture && <ArchitectureDiagram architecture={project.architecture} />}
+                        <Diagram />
                     </section>
                 )}
 

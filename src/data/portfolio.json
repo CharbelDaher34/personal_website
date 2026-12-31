@@ -472,71 +472,6 @@
                     "text": "OpenTelemetry sends logs, traces and metrics to Grafana."
                 }
             ],
-            "architecture": {
-                "caption": "Spark does the processing. The tables are Iceberg, on S3-compatible storage.",
-                "layers": [
-                    {
-                        "label": "Source",
-                        "nodes": [
-                            {
-                                "name": "Banking API",
-                                "detail": "FastAPI"
-                            },
-                            {
-                                "name": "PostgreSQL",
-                                "detail": "Users, accounts, loans"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Streaming",
-                        "nodes": [
-                            {
-                                "name": "Debezium",
-                                "detail": "Change capture"
-                            },
-                            {
-                                "name": "Kafka",
-                                "detail": "Event stream"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Lakehouse",
-                        "nodes": [
-                            {
-                                "name": "Bronze",
-                                "detail": "Raw events"
-                            },
-                            {
-                                "name": "Silver",
-                                "detail": "Clean, merged tables"
-                            },
-                            {
-                                "name": "Gold",
-                                "detail": "Model features"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Use",
-                        "nodes": [
-                            {
-                                "name": "Trino",
-                                "detail": "SQL over Iceberg"
-                            },
-                            {
-                                "name": "ML API",
-                                "detail": "Fraud and credit scores"
-                            },
-                            {
-                                "name": "Grafana",
-                                "detail": "Logs, traces, metrics"
-                            }
-                        ]
-                    }
-                ]
-            },
             "project_url": "https://github.com/CharbelDaher34/open-source-lakehouse",
             "in_cv": true
         },
@@ -593,66 +528,6 @@
                     "text": "It works with a single Anthropic, OpenAI or Google key."
                 }
             ],
-            "architecture": {
-                "caption": "The same agent sits behind all four ways of using it.",
-                "layers": [
-                    {
-                        "label": "Four ways to use it",
-                        "nodes": [
-                            {
-                                "name": "Python SDK",
-                                "detail": "Inside your code"
-                            },
-                            {
-                                "name": "Agent tool",
-                                "detail": "Inside your own agent"
-                            },
-                            {
-                                "name": "MCP server",
-                                "detail": "Claude Desktop, Cursor"
-                            },
-                            {
-                                "name": "Self-hosted",
-                                "detail": "API and chat interface"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Agent",
-                        "nodes": [
-                            {
-                                "name": "Orchestrator",
-                                "detail": "PydanticAI"
-                            },
-                            {
-                                "name": "Sub-agents",
-                                "detail": "Parallel tabs"
-                            },
-                            {
-                                "name": "Approval gate",
-                                "detail": "Stops risky actions"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Browser",
-                        "nodes": [
-                            {
-                                "name": "Page mode",
-                                "detail": "Elements by reference"
-                            },
-                            {
-                                "name": "Vision mode",
-                                "detail": "Clicks by screenshot"
-                            },
-                            {
-                                "name": "Playwright",
-                                "detail": "Local or cloud browser"
-                            }
-                        ]
-                    }
-                ]
-            },
             "project_url": "https://github.com/CharbelDaher34/agentic-browser",
             "in_cv": true
         },
@@ -706,63 +581,6 @@
                     "text": "Each result keeps its topic, sentiment and relevance."
                 }
             ],
-            "architecture": {
-                "caption": "Models are served as separate services, so they can be retrained without touching the pipeline.",
-                "layers": [
-                    {
-                        "label": "Collect",
-                        "nodes": [
-                            {
-                                "name": "Six news sources",
-                                "detail": "Including NewsAPI and GDELT"
-                            },
-                            {
-                                "name": "Airflow",
-                                "detail": "Schedules and retries"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Process",
-                        "nodes": [
-                            {
-                                "name": "Spark",
-                                "detail": "Runs the articles in bulk"
-                            },
-                            {
-                                "name": "MLflow",
-                                "detail": "Topic and sentiment models"
-                            },
-                            {
-                                "name": "Embeddings",
-                                "detail": "Meaning as vectors"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Store",
-                        "nodes": [
-                            {
-                                "name": "PostgreSQL + pgvector",
-                                "detail": "Articles, labels and vectors"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Use",
-                        "nodes": [
-                            {
-                                "name": "FastAPI",
-                                "detail": "REST API"
-                            },
-                            {
-                                "name": "Chat agent",
-                                "detail": "Answers with sources"
-                            }
-                        ]
-                    }
-                ]
-            },
             "project_url": "https://github.com/CharbelDaher34/ANIP",
             "in_cv": true
         },
@@ -814,58 +632,6 @@
                     "text": "The web agent tries several ways to find an element before giving up."
                 }
             ],
-            "architecture": {
-                "caption": "A new tool plugs into the same interface, and the selector can start using it.",
-                "layers": [
-                    {
-                        "label": "Voice",
-                        "nodes": [
-                            {
-                                "name": "Speech to text",
-                                "detail": "Whisper or PocketSphinx"
-                            },
-                            {
-                                "name": "Text to speech",
-                                "detail": "Spoken replies"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Brain",
-                        "nodes": [
-                            {
-                                "name": "Tool selector",
-                                "detail": "The LLM picks what to use"
-                            },
-                            {
-                                "name": "Formatter",
-                                "detail": "Merges results into one answer"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Tools",
-                        "nodes": [
-                            {
-                                "name": "Web agent",
-                                "detail": "Playwright and vision"
-                            },
-                            {
-                                "name": "Gmail",
-                                "detail": "Email"
-                            },
-                            {
-                                "name": "Search",
-                                "detail": "Several engines"
-                            },
-                            {
-                                "name": "Utilities",
-                                "detail": "Calculator, date and time"
-                            }
-                        ]
-                    }
-                ]
-            },
             "project_url": "https://github.com/CharbelDaher34/jarvis",
             "in_cv": true
         },
@@ -918,58 +684,6 @@
                     "text": "The same question format works for SQL, MongoDB, Elasticsearch and CSV files."
                 }
             ],
-            "architecture": {
-                "caption": "The model never writes a raw query. It only fills in the middle layer.",
-                "layers": [
-                    {
-                        "label": "Input",
-                        "nodes": [
-                            {
-                                "name": "Plain English",
-                                "detail": "\"Top 5 transactions in USD\""
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Safety layer",
-                        "nodes": [
-                            {
-                                "name": "Schema reader",
-                                "detail": "Fields, types, values"
-                            },
-                            {
-                                "name": "Generated models",
-                                "detail": "Only valid queries fit"
-                            },
-                            {
-                                "name": "LLM",
-                                "detail": "Fills in the form"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Translators",
-                        "nodes": [
-                            {
-                                "name": "SQL",
-                                "detail": "PostgreSQL, MySQL, SQLite"
-                            },
-                            {
-                                "name": "MongoDB",
-                                "detail": "Aggregations"
-                            },
-                            {
-                                "name": "Elasticsearch",
-                                "detail": "Query DSL"
-                            },
-                            {
-                                "name": "CSV",
-                                "detail": "Through pandas"
-                            }
-                        ]
-                    }
-                ]
-            },
             "project_url": "https://github.com/CharbelDaher34/structured-db-agnostic-query-builder",
             "in_cv": false
         },
@@ -1022,58 +736,6 @@
                     "text": "The default model has 0.6 billion parameters, so experiments stay cheap."
                 }
             ],
-            "architecture": {
-                "caption": "Only the top layer changes from one task to the next.",
-                "layers": [
-                    {
-                        "label": "You write",
-                        "nodes": [
-                            {
-                                "name": "Data processor",
-                                "detail": "Formats your examples"
-                            },
-                            {
-                                "name": "Evaluator",
-                                "detail": "Scores predictions"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "The framework does",
-                        "nodes": [
-                            {
-                                "name": "Orchestrator",
-                                "detail": "Loads, trains, saves"
-                            },
-                            {
-                                "name": "LoRA training",
-                                "detail": "Transformers and PEFT"
-                            },
-                            {
-                                "name": "Tracking",
-                                "detail": "Weights & Biases"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "You get",
-                        "nodes": [
-                            {
-                                "name": "LoRA adapter",
-                                "detail": "The best checkpoint"
-                            },
-                            {
-                                "name": "Metrics",
-                                "detail": "Evaluation report"
-                            },
-                            {
-                                "name": "GGUF model",
-                                "detail": "Ready to run locally"
-                            }
-                        ]
-                    }
-                ]
-            },
             "project_url": "https://github.com/CharbelDaher34/NER-Finetuning",
             "in_cv": true
         },
@@ -1122,50 +784,6 @@
                     "text": "A new tool is one class added to the registry."
                 }
             ],
-            "architecture": {
-                "caption": "Tools are registered in one place and filtered by the user's plan.",
-                "layers": [
-                    {
-                        "label": "Channel",
-                        "nodes": [
-                            {
-                                "name": "WhatsApp",
-                                "detail": "Business API webhook"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Backend",
-                        "nodes": [
-                            {
-                                "name": "FastAPI",
-                                "detail": "Webhook and admin API"
-                            },
-                            {
-                                "name": "Conversation service",
-                                "detail": "History per user"
-                            },
-                            {
-                                "name": "Plans",
-                                "detail": "Free, Plus and Pro"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Agent",
-                        "nodes": [
-                            {
-                                "name": "PydanticAI agent",
-                                "detail": "Understands and replies"
-                            },
-                            {
-                                "name": "Tool registry",
-                                "detail": "Calculator, image tools"
-                            }
-                        ]
-                    }
-                ]
-            },
             "project_url": "https://github.com/CharbelDaher34/whatsapp_agent",
             "in_cv": true
         },
@@ -1174,7 +792,7 @@
             "slug": {
                 "current": "personal-website"
             },
-            "short_summary": "This site, and a free template: fill in one file and get a portfolio, project diagrams and a matching PDF CV.",
+            "short_summary": "This site, and a free template: fill in one file and get a portfolio and a matching PDF CV.",
             "featured": false,
             "tech_stack": [
                 "TypeScript",
@@ -1188,7 +806,7 @@
                 "/images/projects/personal-website.webp"
             ],
             "image_alt": "Illustration of one content file becoming a complete website",
-            "description": "The site you're reading. All of its content sits in one file, and the pages, the diagrams and the PDF CV are all built from it, so they always match.\n\nIt's also a template. Anyone can copy it, put in their own information and publish it for free by following the steps in the README.",
+            "description": "The site you're reading. The facts sit in one file, and both the pages and the PDF CV are built from it, so they always match. Each project's diagram is made by hand in HTML.\n\nIt's also a template. Anyone can copy it, put in their own information and publish it for free by following the steps in the README.",
             "steps": [
                 {
                     "title": "Write",
@@ -1204,37 +822,6 @@
                 }
             ],
             "highlights": [],
-            "architecture": {
-                "caption": "One file in, one website out.",
-                "layers": [
-                    {
-                        "label": "Content",
-                        "nodes": [
-                            {
-                                "name": "portfolio.json",
-                                "detail": "Projects, experience, diagrams"
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Site",
-                        "nodes": [
-                            {
-                                "name": "Next.js",
-                                "detail": "Static pages"
-                            },
-                            {
-                                "name": "CV",
-                                "detail": "PDF from the same data"
-                            },
-                            {
-                                "name": "Contact form",
-                                "detail": "Sends email with Resend"
-                            }
-                        ]
-                    }
-                ]
-            },
             "project_url": "https://github.com/CharbelDaher34/personal_website",
             "in_cv": false
         }

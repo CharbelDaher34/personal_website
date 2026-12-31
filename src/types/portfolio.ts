@@ -3,11 +3,6 @@ export interface TitledText {
     text: string;
 }
 
-export interface Architecture {
-    caption: string;
-    layers: { label: string; nodes: { name: string; detail: string }[] }[];
-}
-
 export interface Project {
     title: string;
     slug: { current: string };
@@ -22,7 +17,6 @@ export interface Project {
     tech_stack: string[];
     description?: string;
     steps?: TitledText[];
-    architecture?: Architecture;
     highlights?: TitledText[];
     project_url?: string;
     video_url?: string;

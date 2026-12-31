@@ -78,7 +78,7 @@ Each project can have its own diagram, written in HTML, in `src/diagrams`.
 2. Change the boxes and arrows. The building blocks are in `parts.tsx`, and you can use any HTML you like.
 3. Add it to the list in `src/diagrams/index.ts`.
 
-For a quick one without HTML, fill in `architecture` in `portfolio.json` instead. The format is in `src/types/portfolio.ts`. A project with neither simply has no diagram.
+A project without a diagram simply doesn't show that section.
 
 ### 6. Look at it
 
