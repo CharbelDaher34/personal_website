@@ -37,6 +37,7 @@ Open `src/data/portfolio.json` and replace the example with your own details.
 | Part | What it's for |
 | --- | --- |
 | `personalInfo` | Your name, role, contact details, headline and bio |
+| `whatIBuild` | Optional: a home page section on what you build |
 | `experience` | Your jobs, newest first |
 | `education` | Your studies |
 | `projects` | Your projects |

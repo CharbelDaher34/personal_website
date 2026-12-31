@@ -7,6 +7,7 @@ import DxpAi from "./dxp-ai";
 import Jarvis from "./jarvis";
 import LiveGamePlatform from "./live-game-platform";
 import ModularTrainingFramework from "./modular-training-framework";
+import Mossgrid from "./mossgrid";
 import OpenSourceLakehouse from "./open-source-lakehouse";
 import PersonalWebsite from "./personal-website";
 import ShoppingAgent from "./shopping-agent";
@@ -23,6 +24,7 @@ export const diagrams: Record<string, ComponentType> = {
     "jarvis": Jarvis,
     "live-game-platform": LiveGamePlatform,
     "modular-training-framework": ModularTrainingFramework,
+    "mossgrid": Mossgrid,
     "open-source-lakehouse": OpenSourceLakehouse,
     "personal-website": PersonalWebsite,
     "shopping-agent": ShoppingAgent,

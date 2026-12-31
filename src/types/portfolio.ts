@@ -74,7 +74,18 @@ export interface Service {
     icon: string;
 }
 
+export interface WhatIBuild {
+    title: string;
+    intro: string;
+    /** The parts of a product, in order, for example interface, backend, release. */
+    parts: TitledText[];
+    /** Kinds of work, each with the slugs of projects that show it. */
+    kinds: { title: string; text: string; projects: string[] }[];
+}
+
 export interface PortfolioData {
+    /** Optional section under the intro on the home page. */
+    whatIBuild?: WhatIBuild;
     personalInfo: PersonalInfo;
     education: Education[];
     experience: ExperienceJob[];

@@ -110,5 +110,32 @@
             "description": "A sentence about what you offer.",
             "icon": "Globe"
         }
-    ]
+    ],
+    "whatIBuild": {
+        "title": "What I build",
+        "intro": "One or two sentences about the kind of work you do.",
+        "parts": [
+            {
+                "title": "App",
+                "text": "What people see"
+            },
+            {
+                "title": "Backend",
+                "text": "Where the rules live"
+            },
+            {
+                "title": "Release",
+                "text": "How it stays online"
+            }
+        ],
+        "kinds": [
+            {
+                "title": "Complete apps",
+                "text": "What this kind of work means.",
+                "projects": [
+                    "example-project"
+                ]
+            }
+        ]
+    }
 }

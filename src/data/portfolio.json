@@ -10,12 +10,12 @@
         "location": "Beirut, Lebanon",
         "profile_photo": "/images/profile.webp",
         "headline": {
-            "before": "Building",
-            "highlight": "Intelligent",
-            "after": "Software"
+            "before": "I build",
+            "highlight": "AI products",
+            "after": "end to end"
         },
-        "tagline": "I bridge the gap between advanced AI models and intuitive user experiences, creating software that thinks.",
-        "seo_description": "Portfolio of Charbel Daher, an AI Engineer specializing in LLMs and Agentic AI."
+        "tagline": "From agents for banking and shopping to a live game app with real players: the AI, the backend, the app and what keeps it running.",
+        "seo_description": "Charbel Daher, an AI Engineer who builds AI agents, backends and complete apps end to end."
     },
     "education": [
         {
@@ -170,6 +170,68 @@
             ],
             "context": "Live in production, with real players",
             "live": true,
+            "in_cv": true
+        },
+        {
+            "title": "Mossgrid",
+            "slug": {
+                "current": "mossgrid"
+            },
+            "short_summary": "A mobile games app that works with no internet at all: more than 30 games to play alone, and 11 to play against a friend sitting next to you.",
+            "featured": true,
+            "tech_stack": [
+                "React Native",
+                "Expo",
+                "TypeScript",
+                "Rust",
+                "WebAssembly",
+                "Kotlin",
+                "three.js",
+                "Reanimated",
+                "Firebase"
+            ],
+            "images": [
+                "/images/projects/mossgrid.webp"
+            ],
+            "image_alt": "Illustration of two phones playing the same game together without internet",
+            "description": "Most mobile games need a connection, show ads, or both. Mossgrid needs neither.\n\nPlay alone with chess, sudoku, logic puzzles and arcade games. Or sit next to a friend and play each other on two phones: 8 ball pool, backgammon, sea battle, penalties and more. The phones find each other over a shared Wi-Fi, a hotspot or Bluetooth, with no internet and no account. With one phone, you take turns.\n\nWe're still building it. It's in closed testing on Google Play for Android, and iPhone comes later.",
+            "steps": [
+                {
+                    "title": "Pick a game",
+                    "text": "Board games, logic puzzles, arcade and relaxing games, with three chosen for you each day."
+                },
+                {
+                    "title": "Play alone",
+                    "text": "The levels are already on the phone, so it works on a plane or in a tunnel."
+                },
+                {
+                    "title": "Play together",
+                    "text": "Open the app on two phones and they find each other. Pick one game after another."
+                },
+                {
+                    "title": "Keep going",
+                    "text": "Progress stays on the phone. Sign in only if you want to carry it to a new one."
+                }
+            ],
+            "highlights": [
+                {
+                    "title": "Really offline",
+                    "text": "Games, levels and matches all run on the phones. Nothing waits for a server."
+                },
+                {
+                    "title": "Rules in Rust",
+                    "text": "Every puzzle's rules, maker and solver sit in one fast engine, so what the app checks is what it made."
+                },
+                {
+                    "title": "Both phones in step",
+                    "text": "Each move shows on both screens at the same moment, even in fast games."
+                },
+                {
+                    "title": "No ads, ever",
+                    "text": "It's free to start, and one payment unlocks the rest."
+                }
+            ],
+            "context": "In testing on Google Play",
             "in_cv": true
         },
         {
@@ -481,7 +543,7 @@
                 "current": "agentic-browser"
             },
             "short_summary": "An AI agent that uses a real web browser for you, and stops to ask before it buys, sends or deletes anything.",
-            "featured": false,
+            "featured": true,
             "tech_stack": [
                 "Python",
                 "PydanticAI",
@@ -909,7 +971,7 @@
         },
         {
             "title": "Backend Python Development",
-            "description": "Robust and scalable backend solutions using Python FastAPI. specialized in high-performance APIs and microservices.",
+            "description": "Robust and scalable backend solutions using Python and FastAPI, specialized in high-performance APIs and microservices.",
             "icon": "Terminal"
         }
     ],
@@ -963,5 +1025,51 @@
         "Arabic",
         "English",
         "French"
-    ]
+    ],
+    "whatIBuild": {
+        "title": "From the first idea to real users",
+        "intro": "Sometimes I build the intelligent backend behind a product. Sometimes I build the whole product.",
+        "parts": [
+            {
+                "title": "App",
+                "text": "Web and mobile, with React and React Native"
+            },
+            {
+                "title": "Backend",
+                "text": "APIs and business rules, with Python and FastAPI"
+            },
+            {
+                "title": "AI",
+                "text": "Agents, tools, search and document reading"
+            },
+            {
+                "title": "Data",
+                "text": "PostgreSQL, vector search and pipelines"
+            },
+            {
+                "title": "Release",
+                "text": "Docker, tested deploys, backups and logs"
+            }
+        ],
+        "kinds": [
+            {
+                "title": "Complete apps",
+                "text": "The app people hold, and everything behind it.",
+                "projects": [
+                    "live-game-platform",
+                    "mossgrid"
+                ]
+            },
+            {
+                "title": "Intelligent backends",
+                "text": "AI platforms and agents that plug into a company's own product.",
+                "projects": [
+                    "shopping-agent",
+                    "business-flow-builder",
+                    "dxp-ai",
+                    "ai-banking-suite"
+                ]
+            }
+        ]
+    }
 }
