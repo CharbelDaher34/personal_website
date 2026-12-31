@@ -8,7 +8,7 @@ interface MarkdownRendererProps {
 
 export function MarkdownRenderer({ content, className }: MarkdownRendererProps) {
     return (
-        <div className={cn("prose prose-neutral dark:prose-invert max-w-none", className)}>
+        <div className={cn("prose prose-invert max-w-none", className)}>
             <ReactMarkdown>{content}</ReactMarkdown>
         </div>
     );

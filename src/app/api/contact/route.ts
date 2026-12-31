@@ -1,35 +1,25 @@
-import { NextResponse } from 'next/server';
-import { Resend } from 'resend';
-
-const resend = new Resend(process.env.RESEND_API_KEY);
+import { NextResponse } from "next/server";
+import { Resend } from "resend";
+import portfolioData from "@/data/portfolio.json";
 
 export async function POST(request: Request) {
     try {
         const { name, email, message } = await request.json();
+        const resend = new Resend(process.env.RESEND_API_KEY);
 
-        const data = await resend.emails.send({
-            from: 'Portfolio Contact <onboarding@resend.dev>',
-            to: ['charbeldaher34@gmail.com'], // Sending to the user's email
+        // Resend reports a failed send in `error`; it does not throw.
+        const { error } = await resend.emails.send({
+            from: "Portfolio Contact <onboarding@resend.dev>",
+            to: [portfolioData.personalInfo.email],
             subject: `New Contact Form Submission from ${name}`,
             replyTo: email,
-            text: `
-        Name: ${name}
-        Email: ${email}
-        Message: ${message}
-      `,
-            html: `
-        <div>
-          <h1>New Contact Form Submission</h1>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Message:</strong></p>
-          <p>${message}</p>
-        </div>
-      `,
+            text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
         });
+        if (error) throw error;
 
-        return NextResponse.json(data);
+        return NextResponse.json({ ok: true });
     } catch (error) {
-        return NextResponse.json({ error }, { status: 500 });
+        console.error("Contact form failed:", error);
+        return NextResponse.json({ error: "Message not sent" }, { status: 500 });
     }
 }

@@ -10,7 +10,7 @@ export default function AboutPage() {
     const about = portfolioData.personalInfo;
 
     return (
-        <div className="container py-12 md:py-24">
+        <div className="container pt-28 pb-12 md:pb-24">
             <div className="grid gap-12 md:grid-cols-2 items-start">
                 <div className="relative aspect-square overflow-hidden rounded-xl shadow-xl">
                     <Image

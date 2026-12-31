@@ -6,7 +6,7 @@ export default function EducationPage() {
 
     if (!education || education.length === 0) {
         return (
-            <div className="container py-12 md:py-24 text-center">
+            <div className="container pt-28 pb-12 md:pb-24 text-center">
                 <h1 className="text-4xl font-bold tracking-tight mb-4">Education</h1>
                 <p className="text-muted-foreground">No education entries found.</p>
             </div>
@@ -14,7 +14,7 @@ export default function EducationPage() {
     }
 
     return (
-        <div className="container py-12 md:py-24">
+        <div className="container pt-28 pb-12 md:pb-24">
             <h1 className="text-4xl font-bold tracking-tight mb-12 text-center">Education</h1>
             <EducationList education={education} />
         </div>

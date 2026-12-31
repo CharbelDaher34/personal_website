@@ -1,11 +1,26 @@
+export interface TitledText {
+    title: string;
+    text: string;
+}
+
+export interface Architecture {
+    caption: string;
+    layers: { label: string; nodes: { name: string; detail: string }[] }[];
+}
+
 export interface Project {
     title: string;
     slug: { current: string };
     short_summary: string;
     featured: boolean;
+    context?: string;
     images?: string[];
+    image_alt?: string;
     tech_stack: string[];
     description?: string;
+    steps?: TitledText[];
+    architecture?: Architecture;
+    highlights?: TitledText[];
     project_url?: string;
     video_url?: string;
 }

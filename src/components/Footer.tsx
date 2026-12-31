@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { Github, Linkedin, Twitter, Mail, Heart } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
+import portfolioData from "@/data/portfolio.json";
 
 export function Footer() {
+    const { github, linkedin, email } = portfolioData.personalInfo;
     return (
         <footer className="border-t border-white/5 bg-background/50 backdrop-blur-xl mt-20">
             <div className="container flex flex-col items-center justify-between gap-8 py-12 md:h-24 md:flex-row md:py-0">
@@ -11,13 +13,13 @@ export function Footer() {
                     </p>
                 </div>
                 <div className="flex gap-6">
-                    <Link href="https://github.com" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-primary transition-colors hover:scale-110 transform duration-200">
+                    <Link href={github} aria-label="GitHub" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-primary transition-colors hover:scale-110 transform duration-200">
                         <Github className="h-5 w-5" />
                     </Link>
-                    <Link href="https://linkedin.com" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-primary transition-colors hover:scale-110 transform duration-200">
+                    <Link href={linkedin} aria-label="LinkedIn" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-primary transition-colors hover:scale-110 transform duration-200">
                         <Linkedin className="h-5 w-5" />
                     </Link>
-                    <Link href="mailto:charbeldaher34@gmail.com" className="text-muted-foreground hover:text-primary transition-colors hover:scale-110 transform duration-200">
+                    <Link href={`mailto:${email}`} aria-label="Email" className="text-muted-foreground hover:text-primary transition-colors hover:scale-110 transform duration-200">
                         <Mail className="h-5 w-5" />
                     </Link>
                 </div>

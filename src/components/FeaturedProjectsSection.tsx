@@ -27,7 +27,7 @@ export function FeaturedProjectsSection({ projects }: { projects: Project[] }) {
                             Featured Projects
                         </h2>
                         <p className="max-w-[600px] text-lg text-muted-foreground md:text-xl">
-                            A selection of my recent work in AI and web development, showcasing innovation and technical depth.
+                            AI platforms for business and banking, and a live app with real players.
                         </p>
                     </motion.div>
 
@@ -46,7 +46,7 @@ export function FeaturedProjectsSection({ projects }: { projects: Project[] }) {
                 </div>
 
                 {projects.length > 0 ? (
-                    <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid gap-8 md:grid-cols-2">
                         {projects.map((project, index) => (
                             <motion.div
                                 key={project.slug.current}

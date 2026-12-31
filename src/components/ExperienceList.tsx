@@ -30,7 +30,7 @@ export function ExperienceList({ experience }: { experience: ExperienceJob[] }) 
                         </div>
 
                         {/* Content Card */}
-                        <div className="ml-12 md:ml-0 w-full md:w-[calc(50%-2rem)]">
+                        <div className="ml-12 md:ml-0 w-auto md:w-[calc(50%-2rem)]">
                             <Card className="border-white/5 bg-card/30 backdrop-blur-sm hover:border-primary/30 transition-colors duration-300 overflow-hidden group">
                                 <div className="absolute top-0 left-0 w-1 h-full bg-primary/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                                 <CardHeader className="pb-3">
@@ -55,9 +55,9 @@ export function ExperienceList({ experience }: { experience: ExperienceJob[] }) 
                                     </Badge>
                                 </CardHeader>
                                 <CardContent className="text-sm text-muted-foreground leading-relaxed">
-                                    <MarkdownRenderer content={job.description} />
+                                    {job.description && <MarkdownRenderer content={job.description} />}
                                     {job.achievements && job.achievements.length > 0 && (
-                                        <ul className="mt-4 space-y-2">
+                                        <ul className="space-y-2">
                                             {job.achievements.map((achievement, i) => (
                                                 <li key={i} className="flex items-start gap-2">
                                                     <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary/50 shrink-0" />

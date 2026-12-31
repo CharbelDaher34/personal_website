@@ -32,7 +32,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight whitespace-nowrap"
+            className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight lg:whitespace-nowrap"
           >
             Building <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-400 to-pink-400 animate-gradient-x">Intelligent</span> Software
           </motion.h1>

@@ -22,13 +22,51 @@
     ],
     "experience": [
         {
+            "job_title": "Senior AI Engineer",
+            "company": "Eurisko",
+            "location": "Riyadh, Saudi Arabia",
+            "start_date": "October 2026",
+            "end_date": "Present",
+            "description": "",
+            "logo": "/images/logos/eurisko.png"
+        },
+        {
+            "job_title": "AI Engineer",
+            "company": "Eurisko",
+            "location": "Adma, Lebanon",
+            "start_date": "May 2026",
+            "end_date": "October 2026",
+            "description": "",
+            "logo": "/images/logos/eurisko.png",
+            "achievements": [
+                "Developed a shopping agent platform on the UCP protocol, covering product discovery and checkout.",
+                "Delivered several agentic AI proofs of concept for enterprise clients.",
+                "Integrated the EmotiBit sensor into a clinical monitoring system to follow children's physiological state in real time during sessions."
+            ]
+        },
+        {
+            "job_title": "Technical Lead / AI Engineer",
+            "company": "Eurisko",
+            "location": "Riyadh, Saudi Arabia",
+            "start_date": "April 2026",
+            "end_date": "May 2026",
+            "description": "Client engagement focused on designing AI applications.",
+            "logo": "/images/logos/eurisko.png"
+        },
+        {
             "job_title": "AI Engineer",
             "company": "Eurisko",
             "location": "Adma, Lebanon",
             "start_date": "October 2024",
-            "end_date": "Present",
-            "description": "Designed and deployed AI and agent-based applications using LLMs, PydanticAI, and custom logic for chatbots, document parsing, and task automation. Built backend services with FastAPI, SQLModel, and SQLAlchemy, integrated with MySQL, PostgreSQL, and Elasticsearch, and containerized deployments with Docker. Vibe coded many frontend (Typescript+React) apps using AI-assisted coding",
-            "logo": "/images/logos/eurisko.png"
+            "end_date": "April 2026",
+            "description": "",
+            "logo": "/images/logos/eurisko.png",
+            "achievements": [
+                "AI presentation generator: led a team of 5 building a platform that turns raw data into structured, client-ready slides.",
+                "Recruitment platform: architected an AI interviewer, resume parsing, semantic candidate matching and job-description generation.",
+                "Search and retrieval: built a production RAG chatbot for a university, a text-to-query module for Elasticsearch and MongoDB, and document extraction pipelines.",
+                "Web data: built an engine that collects and compares credit-card offers across providers."
+            ]
         },
         {
             "job_title": "AI and Computer Vision Internship",
@@ -60,82 +98,1107 @@
     ],
     "projects": [
         {
-            "title": "Personal Website",
+            "title": "Business Flow Builder",
             "slug": {
-                "current": "personal-website"
+                "current": "business-flow-builder"
             },
-            "short_summary": "My personal portfolio website showcasing projects, experience, and skills as an AI Engineer.",
-            "featured": false,
+            "short_summary": "A platform where a business draws a process like customer onboarding or an insurance claim, publishes it, and runs it inside its own app.",
+            "featured": true,
             "tech_stack": [
-                "TypeScript",
+                "Python",
+                "FastAPI",
+                "PostgreSQL",
                 "React",
-                "Next.js"
+                "TypeScript",
+                "React Flow",
+                "PydanticAI",
+                "OpenCV",
+                "Docker"
             ],
             "images": [
-                "/images/projects/personal-website.png"
+                "/images/projects/business-flow-builder.webp"
             ],
-            "description": "My personal portfolio website showcasing projects, experience, and skills as an AI Engineer.",
-            "project_url": "https://github.com/CharbelDaher34/personal_website"
+            "image_alt": "Illustration of a visual flow: upload an ID, read it, check it, then approve it or send it to a person",
+            "description": "Opening an account or filing a claim usually means a form tool, a document reader, an identity vendor, a shared inbox and a spreadsheet that don't know about each other. When someone asks why a case was approved, a person has to piece the story together.\n\nThis platform puts the whole process in one place. An operations team builds the flow visually, customers complete it inside the company's own product, staff decide the cases a machine shouldn't, and every step is recorded.",
+            "steps": [
+                {
+                    "title": "Build",
+                    "text": "Staff connect ready-made steps on a canvas: forms, document upload, live face check, AI, calls to other systems, and human decisions."
+                },
+                {
+                    "title": "Publish",
+                    "text": "The flow is checked like code. Types must match, every path must reach an end, and the published version can never change."
+                },
+                {
+                    "title": "Run",
+                    "text": "The customer completes it in an embedded widget. The run pauses for a photo, a slow AI call or a staff decision, then continues where it stopped."
+                },
+                {
+                    "title": "Prove",
+                    "text": "Every step, answer and decision goes into an append-only record that can be read back later."
+                }
+            ],
+            "architecture": {
+                "caption": "A flow is authored at the top, compiled once, then run by the engine as many times as needed.",
+                "layers": [
+                    {
+                        "label": "Where people meet it",
+                        "nodes": [
+                            {
+                                "name": "Visual builder",
+                                "detail": "React canvas for staff"
+                            },
+                            {
+                                "name": "Embedded widget",
+                                "detail": "TypeScript SDK in the client's app"
+                            },
+                            {
+                                "name": "Client backend",
+                                "detail": "Starts runs, gets signed webhooks"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "API",
+                        "nodes": [
+                            {
+                                "name": "FastAPI",
+                                "detail": "Sessions, publishing, access"
+                            },
+                            {
+                                "name": "Compiler",
+                                "detail": "Checks a flow before it goes live"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Engine",
+                        "nodes": [
+                            {
+                                "name": "Planner",
+                                "detail": "Decides what can run next, no I/O"
+                            },
+                            {
+                                "name": "Runtime",
+                                "detail": "Durable: pause and resume"
+                            },
+                            {
+                                "name": "Workers",
+                                "detail": "AI, documents and calls in the background"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Specialist services",
+                        "nodes": [
+                            {
+                                "name": "Vision",
+                                "detail": "Document and live face checks"
+                            },
+                            {
+                                "name": "Face match",
+                                "detail": "Selfie against the ID photo"
+                            },
+                            {
+                                "name": "Document render",
+                                "detail": "Fills templates into PDFs"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Storage",
+                        "nodes": [
+                            {
+                                "name": "PostgreSQL",
+                                "detail": "Flows, runs, job queue, audit"
+                            },
+                            {
+                                "name": "S3 storage",
+                                "detail": "Photos and documents"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "highlights": [
+                {
+                    "title": "Runs survive anything",
+                    "text": "State lives in the database, never only in memory. A refresh or a restart lands back on the same step."
+                },
+                {
+                    "title": "Clients can't see each other",
+                    "text": "Separation is enforced by PostgreSQL row-level security, not by remembering a filter. With no client set, a query returns nothing."
+                },
+                {
+                    "title": "Face data stays in",
+                    "text": "Face matching runs in our own service, so no biometric data goes to an outside AI provider."
+                },
+                {
+                    "title": "Failure is part of the design",
+                    "text": "Each step can retry, take another path or carry on flagged, so one outage doesn't have to end the run."
+                }
+            ],
+            "context": "Personal project"
         },
         {
-            "title": "WhatsApp Agent",
+            "title": "DXP AI",
             "slug": {
-                "current": "whatsapp-agent"
+                "current": "dxp-ai"
             },
-            "short_summary": "An intelligent WhatsApp bot powered by AI for automated messaging and interactions.",
+            "short_summary": "A banking assistant that can actually do things, like pay a bill or freeze a card, without the AI model ever being able to approve or send anything itself.",
+            "featured": true,
+            "tech_stack": [
+                "Python",
+                "FastAPI",
+                "PydanticAI",
+                "PostgreSQL",
+                "React",
+                "TypeScript",
+                "MediaPipe",
+                "OpenCV",
+                "Docker"
+            ],
+            "images": [
+                "/images/projects/dxp-ai.webp"
+            ],
+            "image_alt": "Illustration of a chat where the customer asks to pay a bill and confirms it on a review card",
+            "description": "A chatbot that only answers questions is of limited use to a bank. One that moves money on its own is a risk. DXP AI sits between the two.\n\nThe customer talks freely. When they want something done, the assistant runs a journey the bank has written: it gathers the details, shows exactly what will happen, waits for a button press, checks identity if needed, and makes the change once.\n\n**The model writes the sentences. The engine owns the facts and the actions.**",
+            "steps": [
+                {
+                    "title": "Ask",
+                    "text": "The customer says what they want in their own words. The model picks the matching journey and passes on the values it heard."
+                },
+                {
+                    "title": "Check",
+                    "text": "The engine validates every value, reads what it needs from the bank and works out the next step."
+                },
+                {
+                    "title": "Confirm",
+                    "text": "The engine builds the review card from the real request. Only the customer's button approves it, and only for that exact request."
+                },
+                {
+                    "title": "Act once",
+                    "text": "The change is sent with a key saved beforehand. If the reply is lost, the engine looks up what happened instead of blindly sending again."
+                }
+            ],
+            "architecture": {
+                "caption": "The model can only reach the engine through its tools. Approvals and secrets go around it, straight from the customer.",
+                "layers": [
+                    {
+                        "label": "In the bank's app",
+                        "nodes": [
+                            {
+                                "name": "Chat widget",
+                                "detail": "React, themed by the bank"
+                            },
+                            {
+                                "name": "Secure controls",
+                                "detail": "Approvals, codes and card forms"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Conversation",
+                        "nodes": [
+                            {
+                                "name": "Assistant",
+                                "detail": "PydanticAI: talks and picks a journey"
+                            },
+                            {
+                                "name": "Turn handler",
+                                "detail": "One message or button press at a time"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Engine",
+                        "nodes": [
+                            {
+                                "name": "Journey rules",
+                                "detail": "Choose the next step from recorded facts"
+                            },
+                            {
+                                "name": "Bank client",
+                                "detail": "Only calls the bank has declared"
+                            },
+                            {
+                                "name": "Bundle checker",
+                                "detail": "Refuses a broken journey at startup"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Connected systems",
+                        "nodes": [
+                            {
+                                "name": "The bank's API",
+                                "detail": "Stays the source of truth"
+                            },
+                            {
+                                "name": "Identity service",
+                                "detail": "ID reading, live check, face match"
+                            },
+                            {
+                                "name": "PostgreSQL",
+                                "detail": "Conversations and facts"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "highlights": [
+                {
+                    "title": "The model can't approve",
+                    "text": "Typing \"yes\" is not approval. If any value changes, the old approval is void and a new card appears."
+                },
+                {
+                    "title": "Secrets never reach the model",
+                    "text": "Card numbers go into a secure form. The model only learns that something was entered."
+                },
+                {
+                    "title": "Journeys are files, not code",
+                    "text": "A bank describes its journeys, API calls, terms and tone in one folder. The demo bank has 12, from freezing a card to international transfers."
+                },
+                {
+                    "title": "Tested on conversations",
+                    "text": "A set of reference conversations runs the real model against a simulated bank."
+                }
+            ],
+            "context": "Personal project"
+        },
+        {
+            "title": "AI Banking Suite",
+            "slug": {
+                "current": "ai-banking-suite"
+            },
+            "short_summary": "One AI platform a bank installs on its own servers, with 13 capabilities it can switch on one by one, from spending forecasts to fraud review.",
+            "featured": true,
+            "tech_stack": [
+                "Python",
+                "FastAPI",
+                "PostgreSQL",
+                "pgvector",
+                "Kafka",
+                "Debezium",
+                "DBOS",
+                "MinIO",
+                "OpenTelemetry",
+                "Docker"
+            ],
+            "images": [
+                "/images/projects/ai-banking-suite.webp"
+            ],
+            "image_alt": "Illustration of bank data passing through one gateway into a grid of AI modules, some on and some off",
+            "description": "Banks have rich data and want AI on top of it, but they can't send that data to someone else's cloud and don't want a separate project for every idea.\n\nThe suite is one platform installed inside the bank. The bank sends its data through one strict contract, the platform keeps it clean with full history, and each AI capability is a module on top. Results return through the bank's own app.\n\nWe tested it end to end against a complete test bank with its own core system and online banking.",
+            "steps": [
+                {
+                    "title": "Data in",
+                    "text": "The bank sends records in batches or one at a time. Anything that breaks the contract is refused with a clear reason, never quietly fixed."
+                },
+                {
+                    "title": "One clean model",
+                    "text": "Accepted data becomes a shared model of customers, accounts, cards and transactions, with its full history."
+                },
+                {
+                    "title": "Modules work",
+                    "text": "Each module reads the shared data and writes only to its own tables. After a load, they update in the order they depend on each other."
+                },
+                {
+                    "title": "Results out",
+                    "text": "The bank uses APIs, ready-made web components, or signed events sent to its own systems."
+                }
+            ],
+            "architecture": {
+                "caption": "Everything enters and leaves through one gateway. The journeys module runs the DXP AI engine.",
+                "layers": [
+                    {
+                        "label": "The bank",
+                        "nodes": [
+                            {
+                                "name": "Core systems",
+                                "detail": "Send data in"
+                            },
+                            {
+                                "name": "Bank's own app",
+                                "detail": "Shows the results"
+                            },
+                            {
+                                "name": "Operators",
+                                "detail": "Run it from a console"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "One door",
+                        "nodes": [
+                            {
+                                "name": "Gateway",
+                                "detail": "The only open port: identity, licence, routing"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Platform",
+                        "nodes": [
+                            {
+                                "name": "Data intake",
+                                "detail": "Validate, store raw, reconcile"
+                            },
+                            {
+                                "name": "Scheduler",
+                                "detail": "Durable workflows with DBOS"
+                            },
+                            {
+                                "name": "Console",
+                                "detail": "Health, settings and audit"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "13 AI modules",
+                        "nodes": [
+                            {
+                                "name": "Understand",
+                                "detail": "Merchants, recurring, insights, brief"
+                            },
+                            {
+                                "name": "Look ahead",
+                                "detail": "Forecast, goals, financial health"
+                            },
+                            {
+                                "name": "Protect and advise",
+                                "detail": "Fraud, cards, travel"
+                            },
+                            {
+                                "name": "Talk and act",
+                                "detail": "Assistant and journeys"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Foundation",
+                        "nodes": [
+                            {
+                                "name": "PostgreSQL",
+                                "detail": "Shared data, history, vectors"
+                            },
+                            {
+                                "name": "Kafka + Debezium",
+                                "detail": "Live change stream"
+                            },
+                            {
+                                "name": "MinIO",
+                                "detail": "Raw files and audit archive"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "highlights": [
+                {
+                    "title": "Switched on by a licence file",
+                    "text": "Every module is already installed. A signed file decides which ones exist for the bank, so adding one needs no new deployment."
+                },
+                {
+                    "title": "Works without an AI model",
+                    "text": "Rules produce the scores and verdicts, and models only write the wording. With no model configured, the rule-based parts still work."
+                },
+                {
+                    "title": "The database sets the limits",
+                    "text": "Each module has its own database role, so it can't write to the bank's facts even by mistake."
+                },
+                {
+                    "title": "Tamper-evident audit",
+                    "text": "Decisions and model calls are written to a hash-chained log, so a changed or missing record shows up."
+                }
+            ],
+            "context": "Personal project"
+        },
+        {
+            "title": "Live Multiplayer Game Platform",
+            "slug": {
+                "current": "live-game-platform"
+            },
+            "short_summary": "A production app with real players: short daily games, live leaderboards and head-to-head matches, with everything behind them.",
+            "featured": true,
+            "tech_stack": [
+                "React Native",
+                "Expo",
+                "TypeScript",
+                "Python",
+                "FastAPI",
+                "PostgreSQL",
+                "Redis",
+                "DBOS",
+                "Docker",
+                "GitHub Actions"
+            ],
+            "images": [
+                "/images/projects/live-game-platform.webp"
+            ],
+            "image_alt": "Illustration of a phone with a puzzle game next to a live leaderboard",
+            "description": "This one isn't a demo. It's live, and real people play it.\n\nPlayers open it on their phone, play a set of short games and see where they rank. Behind that is a complete product: the player app, a back office where the team runs everything, and a backend built to stay fair and stay up when everyone plays at once.\n\nThe product's name is left out on purpose. This page is about how it's built.",
+            "steps": [
+                {
+                    "title": "Prepare",
+                    "text": "Each day's games are built ahead of time by background jobs and locked when they open."
+                },
+                {
+                    "title": "Play",
+                    "text": "The app shows the game, while the server keeps the clock and the answers."
+                },
+                {
+                    "title": "Rank",
+                    "text": "Scores feed the leaderboards, which background jobs keep up to date."
+                },
+                {
+                    "title": "Run it",
+                    "text": "The team manages games, players and content from the back office, with no code changes."
+                }
+            ],
+            "architecture": {
+                "caption": "One codebase holds the apps, the backend and the infrastructure that runs them.",
+                "layers": [
+                    {
+                        "label": "Apps",
+                        "nodes": [
+                            {
+                                "name": "Player app",
+                                "detail": "Expo and React Native, on the web"
+                            },
+                            {
+                                "name": "Back office",
+                                "detail": "React and Vite, for the team"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Entry",
+                        "nodes": [
+                            {
+                                "name": "Nginx gateway",
+                                "detail": "Routing and rate limits"
+                            },
+                            {
+                                "name": "Sign-in",
+                                "detail": "Self-hosted auth service"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Backend",
+                        "nodes": [
+                            {
+                                "name": "FastAPI",
+                                "detail": "All rules, six workers"
+                            },
+                            {
+                                "name": "Game engine",
+                                "detail": "One shared interface for every game"
+                            },
+                            {
+                                "name": "Background jobs",
+                                "detail": "Daily games, rankings, notifications"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Data",
+                        "nodes": [
+                            {
+                                "name": "PostgreSQL",
+                                "detail": "Players, plays and scores"
+                            },
+                            {
+                                "name": "Redis",
+                                "detail": "Shared live state"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Operations",
+                        "nodes": [
+                            {
+                                "name": "CI/CD",
+                                "detail": "Tests, then deploy with no gap"
+                            },
+                            {
+                                "name": "Backups",
+                                "detail": "Daily and before each deploy"
+                            },
+                            {
+                                "name": "Logs",
+                                "detail": "Every request and app error"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "highlights": [
+                {
+                    "title": "The server is the referee",
+                    "text": "Answers aren't revealed before a game ends, and a game left open is closed by the server."
+                },
+                {
+                    "title": "Updates without downtime",
+                    "text": "A release backs up the database, migrates it, then swaps the API while people keep playing."
+                },
+                {
+                    "title": "Many games, one engine",
+                    "text": "Dozens of games share the same interface for content, timing and scoring, so adding one doesn't touch the rest."
+                },
+                {
+                    "title": "Tested under load",
+                    "text": "Load tests and full simulated seasons run on separate copies, never on the live system."
+                }
+            ],
+            "context": "Live in production"
+        },
+        {
+            "title": "Open-Source Lakehouse",
+            "slug": {
+                "current": "open-source-lakehouse"
+            },
+            "short_summary": "A small bank's data platform on one machine: every database change flows through to fraud and credit-risk models.",
             "featured": false,
             "tech_stack": [
                 "Python",
-                "AI",
-                "WhatsApp API"
+                "FastAPI",
+                "Debezium",
+                "Kafka",
+                "Apache Spark",
+                "Apache Iceberg",
+                "Trino",
+                "Grafana",
+                "Docker"
             ],
             "images": [
-                "/images/projects/whatsapp-agent.png"
+                "/images/projects/open-source-lakehouse.webp"
             ],
-            "description": "An intelligent WhatsApp bot powered by AI for automated messaging and interactions.",
-            "project_url": "https://github.com/CharbelDaher34/whatsapp_agent"
+            "image_alt": "Illustration of data moving through bronze, silver and gold tables into a fraud score",
+            "description": "A complete, working version of the data stack large companies use, built only from open-source tools and started with one command.\n\nA banking API writes normal transactions. Each change is captured, cleaned in stages and turned into features, which train two models served through their own API: one for fraud, one for credit risk.",
+            "steps": [
+                {
+                    "title": "Capture",
+                    "text": "Debezium reads each PostgreSQL change and publishes it to Kafka."
+                },
+                {
+                    "title": "Refine",
+                    "text": "Spark lands the raw events in Bronze, merges them into clean Silver tables, then builds Gold features."
+                },
+                {
+                    "title": "Learn",
+                    "text": "Training reads the Gold features through Trino and saves the models."
+                },
+                {
+                    "title": "Predict",
+                    "text": "A separate API serves fraud and credit predictions."
+                }
+            ],
+            "architecture": {
+                "caption": "Spark does the processing. The tables are Iceberg, on S3-compatible storage.",
+                "layers": [
+                    {
+                        "label": "Source",
+                        "nodes": [
+                            {
+                                "name": "Banking API",
+                                "detail": "FastAPI"
+                            },
+                            {
+                                "name": "PostgreSQL",
+                                "detail": "Users, accounts, loans"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Streaming",
+                        "nodes": [
+                            {
+                                "name": "Debezium",
+                                "detail": "Change capture"
+                            },
+                            {
+                                "name": "Kafka",
+                                "detail": "Event stream"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Lakehouse",
+                        "nodes": [
+                            {
+                                "name": "Bronze",
+                                "detail": "Raw events"
+                            },
+                            {
+                                "name": "Silver",
+                                "detail": "Clean, merged tables"
+                            },
+                            {
+                                "name": "Gold",
+                                "detail": "Model features"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Use",
+                        "nodes": [
+                            {
+                                "name": "Trino",
+                                "detail": "SQL over Iceberg"
+                            },
+                            {
+                                "name": "ML API",
+                                "detail": "Fraud and credit scores"
+                            },
+                            {
+                                "name": "Grafana",
+                                "detail": "Logs, traces, metrics"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "highlights": [
+                {
+                    "title": "Deletes are handled",
+                    "text": "Rows deleted at the source are marked in Silver instead of silently staying."
+                },
+                {
+                    "title": "Observable end to end",
+                    "text": "OpenTelemetry sends logs, traces and metrics to Grafana."
+                }
+            ],
+            "project_url": "https://github.com/CharbelDaher34/open-source-lakehouse"
         },
         {
-            "title": "ANIP - Automated News Intelligence Pipeline",
+            "title": "Agentic Browser",
+            "slug": {
+                "current": "agentic-browser"
+            },
+            "short_summary": "An AI agent that uses a real web browser for you, and stops to ask before it buys, sends or deletes anything.",
+            "featured": false,
+            "tech_stack": [
+                "Python",
+                "PydanticAI",
+                "Playwright",
+                "FastAPI",
+                "WebSockets",
+                "MCP",
+                "Docker"
+            ],
+            "images": [
+                "/images/projects/agentic-browser.webp"
+            ],
+            "image_alt": "Illustration of a browser on a checkout page with the agent waiting for approval",
+            "description": "Describe a goal in plain language and the agent opens a browser, reads pages, fills in forms and brings back the result.\n\nMost browser agents stop at clicking and typing. This one adds what you need to trust it on real websites: approval for risky actions, a live view, and a way to take over at any moment.",
+            "steps": [
+                {
+                    "title": "Understand",
+                    "text": "The agent turns your goal into steps and can give independent parts to helpers in their own tabs."
+                },
+                {
+                    "title": "Act",
+                    "text": "It uses the page's structure when it can, and a screenshot when it can't, as with maps or canvas."
+                },
+                {
+                    "title": "Ask",
+                    "text": "Paying, sending or deleting pauses for your decision. With no answer set up, it's refused."
+                },
+                {
+                    "title": "Remember",
+                    "text": "Cookies, history and a screenshot of each step are saved, so a session can be resumed or replayed."
+                }
+            ],
+            "architecture": {
+                "caption": "The same agent sits behind all four ways of using it.",
+                "layers": [
+                    {
+                        "label": "Four ways to use it",
+                        "nodes": [
+                            {
+                                "name": "Python SDK",
+                                "detail": "Inside your code"
+                            },
+                            {
+                                "name": "Agent tool",
+                                "detail": "Inside your own agent"
+                            },
+                            {
+                                "name": "MCP server",
+                                "detail": "Claude Desktop, Cursor"
+                            },
+                            {
+                                "name": "Self-hosted",
+                                "detail": "API and chat interface"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Agent",
+                        "nodes": [
+                            {
+                                "name": "Orchestrator",
+                                "detail": "PydanticAI"
+                            },
+                            {
+                                "name": "Sub-agents",
+                                "detail": "Parallel tabs"
+                            },
+                            {
+                                "name": "Approval gate",
+                                "detail": "Stops risky actions"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Browser",
+                        "nodes": [
+                            {
+                                "name": "Page mode",
+                                "detail": "Elements by reference"
+                            },
+                            {
+                                "name": "Vision mode",
+                                "detail": "Clicks by screenshot"
+                            },
+                            {
+                                "name": "Playwright",
+                                "detail": "Local or cloud browser"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "highlights": [
+                {
+                    "title": "Safe by default",
+                    "text": "Risky actions are denied unless someone allows them."
+                },
+                {
+                    "title": "You can take the wheel",
+                    "text": "Take control to pass a login check, then hand it back. Only one of you drives at a time."
+                },
+                {
+                    "title": "Any one provider",
+                    "text": "It works with a single Anthropic, OpenAI or Google key."
+                }
+            ],
+            "project_url": "https://github.com/CharbelDaher34/agentic-browser"
+        },
+        {
+            "title": "ANIP: Automated News Intelligence Pipeline",
             "slug": {
                 "current": "anip"
             },
-            "short_summary": "An end-to-end automated pipeline for collecting, processing, and analyzing news articles with machine learning.",
-            "featured": true,
+            "short_summary": "Collects news from six sources, tags each article by topic and sentiment, and lets you ask questions about it in a chat.",
+            "featured": false,
             "tech_stack": [
                 "Python",
                 "Apache Airflow",
                 "Apache Spark",
-                "PostgreSQL",
                 "MLflow",
+                "PostgreSQL",
+                "pgvector",
                 "FastAPI",
                 "Docker"
             ],
             "images": [
-                "/images/projects/anip.png"
+                "/images/projects/anip.webp"
             ],
-            "description": "An end-to-end automated pipeline for collecting, processing, and analyzing news articles with machine learning. It features automated data ingestion from multiple sources, distributed ML processing with Spark, model management with MLflow, and a REST API with an AI agent for intelligent news search and analysis.",
+            "image_alt": "Illustration of news articles being sorted by topic and sentiment, ready to be asked about",
+            "description": "Following a topic across many news sites by hand is slow. ANIP collects the articles on a schedule, uses machine learning to sort them, and stores them so they can be searched by meaning as well as by keyword.\n\nOn top is a chat agent that searches both this database and the web, and shows the sources behind each answer.",
+            "steps": [
+                {
+                    "title": "Collect",
+                    "text": "Six scheduled Airflow pipelines fetch articles every 6 to 12 hours."
+                },
+                {
+                    "title": "Process",
+                    "text": "Spark runs each article through topic, sentiment and embedding models."
+                },
+                {
+                    "title": "Store",
+                    "text": "Articles, labels and vectors live together in PostgreSQL."
+                },
+                {
+                    "title": "Ask",
+                    "text": "The chat agent searches, summarises and links back to its sources."
+                }
+            ],
+            "architecture": {
+                "caption": "Models are served as separate services, so they can be retrained without touching the pipeline.",
+                "layers": [
+                    {
+                        "label": "Collect",
+                        "nodes": [
+                            {
+                                "name": "Six news sources",
+                                "detail": "Including NewsAPI and GDELT"
+                            },
+                            {
+                                "name": "Airflow",
+                                "detail": "Schedules and retries"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Process",
+                        "nodes": [
+                            {
+                                "name": "Spark",
+                                "detail": "Runs the articles in bulk"
+                            },
+                            {
+                                "name": "MLflow",
+                                "detail": "Topic and sentiment models"
+                            },
+                            {
+                                "name": "Embeddings",
+                                "detail": "Meaning as vectors"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Store",
+                        "nodes": [
+                            {
+                                "name": "PostgreSQL + pgvector",
+                                "detail": "Articles, labels and vectors"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Use",
+                        "nodes": [
+                            {
+                                "name": "FastAPI",
+                                "detail": "REST API"
+                            },
+                            {
+                                "name": "Chat agent",
+                                "detail": "Answers with sources"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "highlights": [
+                {
+                    "title": "Models are versioned",
+                    "text": "MLflow tracks every trained model and serves the chosen one."
+                },
+                {
+                    "title": "Answers show their sources",
+                    "text": "Each result keeps its topic, sentiment and relevance."
+                }
+            ],
             "project_url": "https://github.com/CharbelDaher34/ANIP"
         },
         {
-            "title": "Structured DB Agnostic Query Builder",
+            "title": "Jarvis Voice Assistant",
             "slug": {
-                "current": "structured-db-agnostic-query-builder"
+                "current": "jarvis"
             },
-            "short_summary": "A database-agnostic natural language query builder that converts natural language queries into structured database queries (MongoDB & Elasticsearch) using LLM-powered structured output.",
+            "short_summary": "A voice assistant that listens, picks the right tools, runs them at the same time and answers out loud.",
             "featured": false,
             "tech_stack": [
                 "Python",
+                "Whisper",
+                "PydanticAI",
+                "Playwright",
                 "OpenAI",
+                "Gmail API"
+            ],
+            "images": [
+                "/images/projects/jarvis.webp"
+            ],
+            "image_alt": "Illustration of a spoken request going to email and web tools, then returning as one spoken answer",
+            "description": "Say \"check my email and find the latest Python version\" and Jarvis works out that it needs two tools, runs both, and replies with one spoken answer.\n\nIts strongest tool is a web agent that looks at pages the way a person does, using screenshots to decide where to click and whether the task is done.",
+            "steps": [
+                {
+                    "title": "Listen",
+                    "text": "It listens continuously and detects when you've finished a phrase."
+                },
+                {
+                    "title": "Transcribe",
+                    "text": "Whisper turns speech into text, with an offline option."
+                },
+                {
+                    "title": "Route",
+                    "text": "A language model picks the tools, and they run in parallel."
+                },
+                {
+                    "title": "Reply",
+                    "text": "The results are merged into one answer and spoken back."
+                }
+            ],
+            "architecture": {
+                "caption": "A new tool plugs into the same interface, and the selector can start using it.",
+                "layers": [
+                    {
+                        "label": "Voice",
+                        "nodes": [
+                            {
+                                "name": "Speech to text",
+                                "detail": "Whisper or PocketSphinx"
+                            },
+                            {
+                                "name": "Text to speech",
+                                "detail": "Spoken replies"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Brain",
+                        "nodes": [
+                            {
+                                "name": "Tool selector",
+                                "detail": "The LLM picks what to use"
+                            },
+                            {
+                                "name": "Formatter",
+                                "detail": "Merges results into one answer"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Tools",
+                        "nodes": [
+                            {
+                                "name": "Web agent",
+                                "detail": "Playwright and vision"
+                            },
+                            {
+                                "name": "Gmail",
+                                "detail": "Email"
+                            },
+                            {
+                                "name": "Search",
+                                "detail": "Several engines"
+                            },
+                            {
+                                "name": "Utilities",
+                                "detail": "Calculator, date and time"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "highlights": [
+                {
+                    "title": "Parallel by design",
+                    "text": "Independent tools run together instead of waiting in line."
+                },
+                {
+                    "title": "Finds the button anyway",
+                    "text": "The web agent tries several ways to find an element before giving up."
+                }
+            ],
+            "project_url": "https://github.com/CharbelDaher34/jarvis"
+        },
+        {
+            "title": "Structured Query Builder",
+            "slug": {
+                "current": "structured-db-agnostic-query-builder"
+            },
+            "short_summary": "Ask a database a question in plain English. The AI fills in a checked form instead of writing raw queries, so it can't invent a column.",
+            "featured": false,
+            "tech_stack": [
+                "Python",
+                "PydanticAI",
                 "Pydantic",
                 "MongoDB",
                 "Elasticsearch",
+                "SQLAlchemy",
                 "FastAPI"
             ],
             "images": [
-                "/images/projects/elastic-query-builder.png"
+                "/images/projects/structured-query-builder.webp"
             ],
-            "description": "This project provides a clean, extensible architecture for converting natural language queries into database-specific query languages. It uses OpenAI's language models with structured Pydantic outputs to ensure type-safe query generation. Key features include database agnostic design, type-safe validation, LLM-powered query generation, and support for MongoDB and Elasticsearch.",
+            "image_alt": "Illustration of an English question becoming a checked form, then a database query",
+            "description": "Letting an AI write database queries directly is risky: it can make up columns or produce something destructive.\n\nThis library reads your real schema and builds a strict form of every valid query. The model can only fill in that form. The checked result is then translated into the database's own language.",
+            "steps": [
+                {
+                    "title": "Read the schema",
+                    "text": "It learns the fields and types from the live source, including the allowed values for categories."
+                },
+                {
+                    "title": "Build the form",
+                    "text": "It generates typed models that describe each legal filter, sort and grouping."
+                },
+                {
+                    "title": "Fill it in",
+                    "text": "The language model answers inside that form. Anything invalid is rejected."
+                },
+                {
+                    "title": "Translate",
+                    "text": "The result becomes a native query, and can be run right away."
+                }
+            ],
+            "architecture": {
+                "caption": "The model never writes a raw query. It only fills in the middle layer.",
+                "layers": [
+                    {
+                        "label": "Input",
+                        "nodes": [
+                            {
+                                "name": "Plain English",
+                                "detail": "\"Top 5 transactions in USD\""
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Safety layer",
+                        "nodes": [
+                            {
+                                "name": "Schema reader",
+                                "detail": "Fields, types, values"
+                            },
+                            {
+                                "name": "Generated models",
+                                "detail": "Only valid queries fit"
+                            },
+                            {
+                                "name": "LLM",
+                                "detail": "Fills in the form"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Translators",
+                        "nodes": [
+                            {
+                                "name": "SQL",
+                                "detail": "PostgreSQL, MySQL, SQLite"
+                            },
+                            {
+                                "name": "MongoDB",
+                                "detail": "Aggregations"
+                            },
+                            {
+                                "name": "Elasticsearch",
+                                "detail": "Query DSL"
+                            },
+                            {
+                                "name": "CSV",
+                                "detail": "Through pandas"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "highlights": [
+                {
+                    "title": "Mistakes fail early",
+                    "text": "A column that doesn't exist fails validation, before the database is touched."
+                },
+                {
+                    "title": "One interface, four kinds of source",
+                    "text": "The same question format works for SQL, MongoDB, Elasticsearch and CSV files."
+                }
+            ],
             "project_url": "https://github.com/CharbelDaher34/structured-db-agnostic-query-builder"
         },
         {
@@ -143,7 +1206,7 @@
             "slug": {
                 "current": "modular-training-framework"
             },
-            "short_summary": "A clean, extensible training framework for fine-tuning language models on any task (NER, QA, Classification) using LoRA and PEFT.",
+            "short_summary": "Fine-tune a small language model for a new task by writing two classes. Training, evaluation and export are already done.",
             "featured": false,
             "tech_stack": [
                 "Python",
@@ -151,34 +1214,250 @@
                 "Transformers",
                 "PEFT",
                 "LoRA",
-                "WandB"
+                "Weights & Biases",
+                "GGUF"
             ],
             "images": [
-                "/images/projects/ner-finetuning.png"
+                "/images/projects/modular-training-framework.webp"
             ],
-            "description": "A modular framework designed to adapt the same training pipeline to any task by implementing just DataProcessor and Evaluator components. Features automated GGUF conversion, LoRA fine-tuning, and support for tasks like NER, Question Answering, and Text Classification.",
+            "image_alt": "Illustration of two small custom classes plugging into a shared training pipeline",
+            "description": "Each new fine-tuning project tends to repeat the same work: loading models, training loops, checkpoints, metrics and export.\n\nThis framework keeps all of that in one place. You describe how your data looks and how to score an answer, and it does the rest, down to a compact file that runs on ordinary hardware.",
+            "steps": [
+                {
+                    "title": "Describe the data",
+                    "text": "One class turns your examples into training conversations."
+                },
+                {
+                    "title": "Define good",
+                    "text": "A second class scores the model's answers for your task."
+                },
+                {
+                    "title": "Train",
+                    "text": "LoRA fine-tunes a small part of the model, with early stopping and tracking."
+                },
+                {
+                    "title": "Export",
+                    "text": "A script merges the result and converts it to GGUF, with optional compression."
+                }
+            ],
+            "architecture": {
+                "caption": "Only the top layer changes from one task to the next.",
+                "layers": [
+                    {
+                        "label": "You write",
+                        "nodes": [
+                            {
+                                "name": "Data processor",
+                                "detail": "Formats your examples"
+                            },
+                            {
+                                "name": "Evaluator",
+                                "detail": "Scores predictions"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "The framework does",
+                        "nodes": [
+                            {
+                                "name": "Orchestrator",
+                                "detail": "Loads, trains, saves"
+                            },
+                            {
+                                "name": "LoRA training",
+                                "detail": "Transformers and PEFT"
+                            },
+                            {
+                                "name": "Tracking",
+                                "detail": "Weights & Biases"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "You get",
+                        "nodes": [
+                            {
+                                "name": "LoRA adapter",
+                                "detail": "The best checkpoint"
+                            },
+                            {
+                                "name": "Metrics",
+                                "detail": "Evaluation report"
+                            },
+                            {
+                                "name": "GGUF model",
+                                "detail": "Ready to run locally"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "highlights": [
+                {
+                    "title": "Shown on two tasks",
+                    "text": "The repository includes entity extraction and persona chat."
+                },
+                {
+                    "title": "Small on purpose",
+                    "text": "The default model has 0.6 billion parameters, so experiments stay cheap."
+                }
+            ],
             "project_url": "https://github.com/CharbelDaher34/NER-Finetuning"
         },
         {
-            "title": "Jarvis Voice Assistant",
+            "title": "WhatsApp AI Agent",
             "slug": {
-                "current": "jarvis"
+                "current": "whatsapp-agent"
             },
-            "short_summary": "A modular voice-controlled assistant with an extensible tool system powered by LLM-based intelligent routing.",
-            "featured": true,
+            "short_summary": "A backend that turns a WhatsApp number into an AI assistant that remembers the chat, uses tools and creates images.",
+            "featured": false,
             "tech_stack": [
                 "Python",
-                "Playwright",
-                "OpenAI",
-                "Whisper",
+                "FastAPI",
                 "PydanticAI",
-                "Gmail API"
+                "SQLModel",
+                "WhatsApp Business API",
+                "OpenAI",
+                "Gemini"
             ],
             "images": [
-                "/images/projects/jarvis.png"
+                "/images/projects/whatsapp-agent.webp"
             ],
-            "description": "A modular voice-controlled assistant featuring continuous listening, intelligent tool routing, and parallel execution. It includes a powerful Playwright agent for web automation with vision capabilities, Gmail integration, and a multi-engine search tool. The system uses LLMs to automatically select and execute the best tools for any given task.",
-            "project_url": "https://github.com/CharbelDaher34/jarvis"
+            "image_alt": "Illustration of a chat where a user asks for an image and the assistant sends it",
+            "description": "People already know how to use WhatsApp, so there's no new app to learn. This backend connects the WhatsApp Business API to an AI agent that keeps the conversation history and can use tools such as creating or editing an image.\n\nWhat each person can use depends on their plan, and an admin API manages users and tools.",
+            "steps": [
+                {
+                    "title": "Receive",
+                    "text": "WhatsApp sends each message to a webhook."
+                },
+                {
+                    "title": "Check",
+                    "text": "The backend finds the user, their history and their plan."
+                },
+                {
+                    "title": "Answer",
+                    "text": "The agent replies, using only the tools that plan allows."
+                },
+                {
+                    "title": "Manage",
+                    "text": "Admins change users, plans and tools through an API."
+                }
+            ],
+            "architecture": {
+                "caption": "Tools are registered in one place and filtered by the user's plan.",
+                "layers": [
+                    {
+                        "label": "Channel",
+                        "nodes": [
+                            {
+                                "name": "WhatsApp",
+                                "detail": "Business API webhook"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Backend",
+                        "nodes": [
+                            {
+                                "name": "FastAPI",
+                                "detail": "Webhook and admin API"
+                            },
+                            {
+                                "name": "Conversation service",
+                                "detail": "History per user"
+                            },
+                            {
+                                "name": "Plans",
+                                "detail": "Free, Plus and Pro"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Agent",
+                        "nodes": [
+                            {
+                                "name": "PydanticAI agent",
+                                "detail": "Understands and replies"
+                            },
+                            {
+                                "name": "Tool registry",
+                                "detail": "Calculator, image tools"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "highlights": [
+                {
+                    "title": "Easy to extend",
+                    "text": "A new tool is one class added to the registry."
+                }
+            ],
+            "project_url": "https://github.com/CharbelDaher34/whatsapp_agent"
+        },
+        {
+            "title": "Personal Website",
+            "slug": {
+                "current": "personal-website"
+            },
+            "short_summary": "This site: a fast Next.js portfolio where projects, experience and diagrams all come from one content file.",
+            "featured": false,
+            "tech_stack": [
+                "TypeScript",
+                "React",
+                "Next.js",
+                "Tailwind CSS",
+                "Resend",
+                "Vercel"
+            ],
+            "images": [
+                "/images/projects/personal-website.webp"
+            ],
+            "image_alt": "Illustration of one content file becoming a complete website",
+            "description": "The site you're reading. All of its content sits in one JSON file, so adding a project means adding data, not designing a page. The architecture diagrams are drawn from the same file as real text, so they stay readable on a phone.",
+            "steps": [
+                {
+                    "title": "Write",
+                    "text": "Content goes into one file."
+                },
+                {
+                    "title": "Build",
+                    "text": "Next.js turns it into static pages."
+                },
+                {
+                    "title": "Ship",
+                    "text": "Vercel hosts the result."
+                }
+            ],
+            "architecture": {
+                "caption": "One file in, one website out.",
+                "layers": [
+                    {
+                        "label": "Content",
+                        "nodes": [
+                            {
+                                "name": "portfolio.json",
+                                "detail": "Projects, experience, diagrams"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Site",
+                        "nodes": [
+                            {
+                                "name": "Next.js",
+                                "detail": "Static pages"
+                            },
+                            {
+                                "name": "Contact route",
+                                "detail": "Sends email with Resend"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "highlights": [],
+            "project_url": "https://github.com/CharbelDaher34/personal_website"
         }
     ],
     "certifications": [
